@@ -29,6 +29,8 @@
   const dose2Print = document.getElementById('dose2-print');
   const followup7dPrint = document.getElementById('followup-7d-print');
   const followup14dPrint = document.getElementById('followup-14d-print');
+  const patientNameInput = document.getElementById('patient-name-input');
+  const patientNamePrint = document.getElementById('patient-name-print');
 
   const textInputs = document.querySelectorAll('[data-field]');
   const methodCheckboxes = document.querySelectorAll('[data-check]');
@@ -60,6 +62,11 @@
   }
 
   function syncPrintDisplays() {
+    if (patientNamePrint) {
+      const nameVal = patientNameInput?.value?.trim();
+      patientNamePrint.textContent = nameVal || '........................................';
+    }
+
     if (dose1Print) {
       const dStr = formatThaiDate(dose1Date?.value);
       const tStr = dose1Time?.value;
@@ -105,6 +112,10 @@
     syncPrintDisplays();
   }
 
+  if (patientNameInput) {
+    patientNameInput.addEventListener('input', syncPrintDisplays);
+    patientNameInput.addEventListener('change', syncPrintDisplays);
+  }
   if (dose1Date) {
     dose1Date.addEventListener('input', syncPrintDisplays);
     dose1Date.addEventListener('change', syncPrintDisplays);
