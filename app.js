@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Medabon / Misomife-Fem A4 Single-Page Handout — Interactive Logic
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  const printBtn = document.getElementById('print-pdf-btn');
+  const saveImageBtn = document.getElementById('save-image-btn');
+  const resetBtn = document.getElementById('reset-fields-btn');
+  const a4Sheet = document.querySelector('.a4-sheet');
+  const customPhotoInput = document.getElementById('custom-photo-input');
+  const medabonPhoto = document.getElementById('medabon-photo');
+  const misomifePhoto = document.getElementById('misomife-photo');
+  const figMedabon = document.getElementById('fig-medabon');
+  const figMisomife = document.getElementById('fig-misomife');
+  const sheetMainTitle = document.getElementById('sheet-main-title');
+  const packBoxTitle = document.getElementById('pack-box-title');
+  const packSwitchBtns = document.querySelectorAll('[data-pack-mode]');
+
+  const dose1Date = document.getElementById('dose1-date');
+  const dose1Time = document.getElementById('dose1-time');
+  const dose2Date = document.getElementById('dose2-date');
+  const dose2Time = document.getElementById('dose2-time');
+  const followup7dDate = document.getElementById('followup-7d-date');
+  const followup14dDate = document.getElementById('followup-14d-date');
+
+  const dose1Print = document.getElementById('dose1-print');
+  const dose2Print = document.getElementById('dose2-print');
+  const followup7dPrint = document.getElementById('followup-7d-print');
+  const followup14dPrint = document.getElementById('followup-14d-print');
+
+  const textInputs = document.querySelectorAll('[data-field]');
+  const methodCheckboxes = document.querySelectorAll('[data-check]');
+  const step2PickBtns = document.querySelectorAll('[data-pick-method]');
+  const methodPlaceholder = document.getElementById('method-placeholder');
+  const cardSublingual = document.getElementById('card-m_sublingual');
+  const cardVaginal = document.getElementById('card-m_vaginal');
+  const linePickBtns = document.querySelectorAll('[data-line-id]');
+  const clinicLinePrint = document.getElementById('clinic-line-print');
+
+  function pad(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function toDateStr(d) {
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+
+  function formatThaiDate(dateStr) {
+    if (!dateStr) return '';
+    const [y, m, d] = dateStr.split('-').map(Number);
+    if (!y || !m || !d) return '';
+    const dt = new Date(y, m - 1, d);
+    return new Intl.DateTimeFormat('th-TH', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    }).format(dt);
+  }
+
+  function syncPrintDisplays() {
+    if (dose1Print) {
+      const dStr = formatThaiDate(dose1Date?.value);
+      const tStr = dose1Time?.value;
+      if (dStr || tStr) {
+        dose1Print.textContent = `${dStr || 'วันที่ ..............'} เวลา ${tStr ? tStr + ' น.' : '........ น.'}`;
+      } else {
+        dose1Print.textContent = 'วันที่ .................. เวลา ........ น.';
+      }
+    }
+
+    if (dose2Print) {
+      const dStr = formatThaiDate(dose2Date?.value);
+      const tStr = dose2Time?.value;
+      if (dStr || tStr) {
+        dose2Print.textContent = `${dStr || 'วันที่ ..............'} เวลา ${tStr ? tStr + ' น.' : '........ น.'}`;
+      } else {
+        dose2Print.textContent = 'วันที่ .................. เวลา ........ น.';
+      }
+    }
+
+    if (followup7dPrint) {
+      const dStr = formatThaiDate(followup7dDate?.value);
+      followup7dPrint.textContent = dStr || '................................................';
+    }
+
+    if (followup14dPrint) {
+      const dStr = formatThaiDate(followup14dDate?.value);
+      followup14dPrint.textContent = dStr || '................................................';
+    }
+  }
+
+  // Automatically calculate Follow-up 1 (+7 days) & Follow-up 2 (+14 days) dates from Dose 2 date
+  function updateFollowupFromDose2() {
+    if (dose2Date?.value) {
+      const [y, m, d] = dose2Date.value.split('-').map(Number);
+      if (y && m && d) {
+        const f7 = new Date(y, m - 1, d + 7);
+        const f14 = new Date(y, m - 1, d + 14);
+        if (followup7dDate) followup7dDate.value = toDateStr(f7);
+        if (followup14dDate) followup14dDate.value = toDateStr(f14);
+      }
+    }
+    syncPrintDisplays();
+  }
+
+  if (dose1Date) {
+    dose1Date.addEventListener('input', syncPrintDisplays);
+    dose1Date.addEventListener('change', syncPrintDisplays);
+  }
+  if (dose1Time) {
+    dose1Time.addEventListener('input', syncPrintDisplays);
+    dose1Time.addEventListener('change', syncPrintDisplays);
+  }
+  if (dose2Date) {
+    dose2Date.addEventListener('input', updateFollowupFromDose2);
+    dose2Date.addEventListener('change', updateFollowupFromDose2);
+  }
+  if (dose2Time) {
+    dose2Time.addEventListener('input', syncPrintDisplays);
+    dose2Time.addEventListener('change', syncPrintDisplays);
+  }
+  [followup7dDate, followup14dDate].forEach((el) => {
+    if (el) {
+      el.addEventListener('input', syncPrintDisplays);
+      el.addEventListener('change', syncPrintDisplays);
+    }
+  });
+
+  // Switch between Medabon and Misomife-Fem
+  let currentPackMode = 'medabon';
+  function setPackMode(mode) {
+    currentPackMode = mode === 'misomife' ? 'misomife' : 'medabon';
+    packSwitchBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.packMode === currentPackMode);
+    });
+    if (figMedabon) figMedabon.hidden = currentPackMode !== 'medabon';
+    if (figMisomife) figMisomife.hidden = currentPackMode !== 'misomife';
+
+    if (sheetMainTitle) {
+      sheetMainTitle.textContent =
+        currentPackMode === 'misomife'
+          ? 'วิธีใช้ชุดยา Misomife-Fem Combo'
+          : 'วิธีใช้ชุดยา Medabon (เมดาบอน)';
+    }
+    if (packBoxTitle) {
+      packBoxTitle.textContent =
+        currentPackMode === 'misomife'
+          ? 'ส่วนประกอบในแผงยา Misomife-Fem (5 เม็ด)'
+          : 'ส่วนประกอบในแผงยา Medabon (5 เม็ด)';
+    }
+  }
+
+  packSwitchBtns.forEach((btn) => {
+    btn.addEventListener('click', () => setPackMode(btn.dataset.packMode));
+  });
+
+  // Reveal ONLY the selected Step 2 method (sublingual OR vaginal)
+  let selectedMethod = null;
+
+  function setSelectedMethod(methodKey) {
+    selectedMethod = methodKey;
+    methodCheckboxes.forEach((cb) => {
+      cb.checked = cb.dataset.check === methodKey;
+    });
+    step2PickBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.pickMethod === methodKey);
+    });
+    if (methodPlaceholder) methodPlaceholder.hidden = Boolean(methodKey);
+    if (cardSublingual) cardSublingual.hidden = methodKey !== 'm_sublingual';
+    if (cardVaginal) cardVaginal.hidden = methodKey !== 'm_vaginal';
+  }
+
+  methodCheckboxes.forEach((cb) => {
+    cb.addEventListener('change', () => {
+      setSelectedMethod(cb.checked ? cb.dataset.check : null);
+    });
+  });
+
+  step2PickBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.pickMethod;
+      setSelectedMethod(selectedMethod === key ? null : key);
+    });
+  });
+
+  // Selectable clinic LINE ID (@166oouft or @591ufnto)
+  function setSelectedLineId(lineId) {
+    linePickBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.lineId === lineId);
+    });
+    if (clinicLinePrint) {
+      clinicLinePrint.textContent = lineId;
+    }
+  }
+
+  linePickBtns.forEach((btn) => {
+    btn.addEventListener('click', () => setSelectedLineId(btn.dataset.lineId));
+  });
+
+  // Allow replacing the currently displayed pack photo with a custom photo
+  if (customPhotoInput && medabonPhoto) {
+    customPhotoInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        if (typeof ev.target?.result === 'string') {
+          const targetImg = currentPackMode === 'misomife' && misomifePhoto ? misomifePhoto : medabonPhoto;
+          targetImg.src = ev.target.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  if (saveImageBtn && a4Sheet) {
+    saveImageBtn.addEventListener('click', async () => {
+      if (typeof window.html2canvas !== 'function') {
+        alert('ไม่พบไลบรารีสำหรับบันทึกภาพ กรุณารีเฟรชหน้าเว็บแล้วลองใหม่อีกครั้ง');
+        return;
+      }
+
+      const origText = saveImageBtn.textContent;
+      saveImageBtn.disabled = true;
+      saveImageBtn.textContent = 'กำลังสร้างรูปภาพ...';
+
+      syncPrintDisplays();
+      a4Sheet.classList.add('export-mode');
+
+      try {
+        // Wait briefly for layout reflow in export-mode
+        await new Promise((r) => setTimeout(r, 80));
+        const canvas = await window.html2canvas(a4Sheet, {
+          scale: 2.5,
+          backgroundColor: '#FFFFFF',
+          useCORS: true,
+          logging: false,
+        });
+
+        const fileName =
+          currentPackMode === 'misomife'
+            ? 'misomife-fem-guide-A4.png'
+            : 'medabon-guide-A4.png';
+
+        const link = document.createElement('a');
+        link.download = fileName;
+        link.href = canvas.toDataURL('image/png', 1.0);
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      } catch (err) {
+        console.error('Export PNG failed:', err);
+        alert('เกิดข้อผิดพลาดในการสร้างรูปภาพ กรุณาลองใหม่อีกครั้ง');
+      } finally {
+        a4Sheet.classList.remove('export-mode');
+        saveImageBtn.disabled = false;
+        saveImageBtn.textContent = origText;
+      }
+    });
+  }
+
+  if (printBtn) {
+    printBtn.addEventListener('click', () => {
+      syncPrintDisplays();
+      window.print();
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      [dose1Date, dose1Time, dose2Date, dose2Time, followup7dDate, followup14dDate].forEach((el) => {
+        if (el) el.value = '';
+      });
+      textInputs.forEach((inp) => { inp.value = ''; });
+      setSelectedMethod(null);
+      syncPrintDisplays();
+    });
+  }
+
+  setPackMode('medabon');
+  syncPrintDisplays();
+})();
