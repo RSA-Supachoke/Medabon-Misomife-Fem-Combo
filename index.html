@@ -57,8 +57,8 @@
           </p>
         </div>
         <div class="patient-name-box">
-          <label class="patient-name-label" for="patient-name-input">ชื่อผู้รับบริการ</label>
-          <input type="text" id="patient-name-input" class="patient-name-input no-print" data-field="patient_name" placeholder="กรอกชื่อ-นามสกุลผู้รับบริการ" />
+          <label class="patient-name-label" for="patient-name-input">ชื่อ-นามสกุลผู้รับบริการ</label>
+          <input type="text" id="patient-name-input" class="patient-name-input no-print" data-field="patient_name" placeholder="กรอกชื่อ-นามสกุล" />
           <span class="patient-name-print print-only" id="patient-name-print">........................................</span>
         </div>
       </header>
@@ -151,8 +151,14 @@
             <div class="fill-row">
               <span class="fill-label"><span class="mini-red-num">1</span> เม็ดที่ 1 (Mifepristone):</span>
               <div class="dt-group no-print">
-                <input type="date" id="dose1-date" class="dt-input dt-date" aria-label="วันที่ทานยาเม็ดที่ 1" />
-                <input type="time" id="dose1-time" class="dt-input dt-time" aria-label="เวลาที่ทานยาเม็ดที่ 1" />
+                <div class="thai-picker-wrap dt-date">
+                  <span class="thai-picker-display is-empty" id="dose1-date-display">เลือกวันที่</span>
+                  <input type="date" id="dose1-date" class="thai-picker-native" aria-label="วันที่ทานยาเม็ดที่ 1" />
+                </div>
+                <div class="thai-picker-wrap dt-time">
+                  <span class="thai-picker-display is-empty" id="dose1-time-display">เลือกเวลา</span>
+                  <input type="time" id="dose1-time" class="thai-picker-native" aria-label="เวลาที่ทานยาเม็ดที่ 1" />
+                </div>
               </div>
               <span class="print-dt-value print-only" id="dose1-print">วันที่ .................. เวลา ........ น.</span>
             </div>
@@ -160,8 +166,14 @@
             <div class="fill-row">
               <span class="fill-label"><span class="mini-red-num">2</span> ชุดที่ 2 (Misoprostol):</span>
               <div class="dt-group no-print">
-                <input type="date" id="dose2-date" class="dt-input dt-date" aria-label="วันที่ใช้ยาชุดที่ 2" />
-                <input type="time" id="dose2-time" class="dt-input dt-time" aria-label="เวลาที่ใช้ยาชุดที่ 2" />
+                <div class="thai-picker-wrap dt-date">
+                  <span class="thai-picker-display is-empty" id="dose2-date-display">เลือกวันที่</span>
+                  <input type="date" id="dose2-date" class="thai-picker-native" aria-label="วันที่ใช้ยาชุดที่ 2" />
+                </div>
+                <div class="thai-picker-wrap dt-time">
+                  <span class="thai-picker-display is-empty" id="dose2-time-display">เลือกเวลา</span>
+                  <input type="time" id="dose2-time" class="thai-picker-native" aria-label="เวลาที่ใช้ยาชุดที่ 2" />
+                </div>
               </div>
               <span class="print-dt-value print-only" id="dose2-print">วันที่ .................. เวลา ........ น.</span>
             </div>
@@ -304,11 +316,14 @@
           <div class="followup-card">
             <div class="followup-card-top">
               <strong>ติดตามครั้งที่ 1 (ครบ 7 วันหลังใช้ยาชุดที่ 2)</strong>
-              <label class="followup-date-row">
+              <div class="followup-date-row">
                 <span>วันที่</span>
-                <input type="date" id="followup-7d-date" class="dt-input dt-date-full no-print" aria-label="วันที่ติดตามผลครบ 7 วันหลังใช้ยาชุดที่ 2" />
+                <div class="thai-picker-wrap dt-date-full no-print">
+                  <span class="thai-picker-display is-empty" id="followup-7d-date-display">เลือกวันที่</span>
+                  <input type="date" id="followup-7d-date" class="thai-picker-native" aria-label="วันที่ติดตามผลครบ 7 วันหลังใช้ยาชุดที่ 2" />
+                </div>
                 <span class="print-dt-value print-only" id="followup-7d-print">................................................</span>
-              </label>
+              </div>
             </div>
             <p>ตรวจปัสสาวะติดตามผล ประเมินปริมาณเลือด อาการปวดท้อง และสังเกตว่าอาการตั้งครรภ์ (แพ้ท้อง/คัดเต้านม) ลดลงหรือไม่</p>
           </div>
@@ -316,11 +331,14 @@
           <div class="followup-card">
             <div class="followup-card-top">
               <strong>ติดตามครั้งที่ 2 (ครบ 14 วันหลังใช้ยาชุดที่ 2)</strong>
-              <label class="followup-date-row">
+              <div class="followup-date-row">
                 <span>วันที่</span>
-                <input type="date" id="followup-14d-date" class="dt-input dt-date-full no-print" aria-label="วันที่ติดตามผลครบ 14 วันหลังใช้ยาชุดที่ 2" />
+                <div class="thai-picker-wrap dt-date-full no-print">
+                  <span class="thai-picker-display is-empty" id="followup-14d-date-display">เลือกวันที่</span>
+                  <input type="date" id="followup-14d-date" class="thai-picker-native" aria-label="วันที่ติดตามผลครบ 14 วันหลังใช้ยาชุดที่ 2" />
+                </div>
                 <span class="print-dt-value print-only" id="followup-14d-print">................................................</span>
-              </label>
+              </div>
             </div>
             <p>ตรวจปัสสาวะยืนยันผล ติดตามความสมบูรณ์ของการยุติการตั้งครรภ์ตามแพทย์นัด และวางแผนการคุมกำเนิด</p>
           </div>

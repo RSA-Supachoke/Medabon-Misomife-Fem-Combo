@@ -25,6 +25,13 @@
   const followup7dDate = document.getElementById('followup-7d-date');
   const followup14dDate = document.getElementById('followup-14d-date');
 
+  const dose1DateDisplay = document.getElementById('dose1-date-display');
+  const dose1TimeDisplay = document.getElementById('dose1-time-display');
+  const dose2DateDisplay = document.getElementById('dose2-date-display');
+  const dose2TimeDisplay = document.getElementById('dose2-time-display');
+  const followup7dDateDisplay = document.getElementById('followup-7d-date-display');
+  const followup14dDateDisplay = document.getElementById('followup-14d-date-display');
+
   const dose1Print = document.getElementById('dose1-print');
   const dose2Print = document.getElementById('dose2-print');
   const followup7dPrint = document.getElementById('followup-7d-print');
@@ -61,42 +68,76 @@
     }).format(dt);
   }
 
+  function setDisplayBadge(el, text, placeholder) {
+    if (!el) return;
+    if (text) {
+      el.textContent = text;
+      el.classList.remove('is-empty');
+    } else {
+      el.textContent = placeholder;
+      el.classList.add('is-empty');
+    }
+  }
+
   function syncPrintDisplays() {
     if (patientNamePrint) {
       const nameVal = patientNameInput?.value?.trim();
       patientNamePrint.textContent = nameVal || '........................................';
     }
 
+    const d1Thai = formatThaiDate(dose1Date?.value);
+    const t1Val = dose1Time?.value;
+    setDisplayBadge(dose1DateDisplay, d1Thai, 'เลือกวันที่');
+    setDisplayBadge(dose1TimeDisplay, t1Val ? `${t1Val} น.` : '', 'เลือกเวลา');
+
+    const d2Thai = formatThaiDate(dose2Date?.value);
+    const t2Val = dose2Time?.value;
+    setDisplayBadge(dose2DateDisplay, d2Thai, 'เลือกวันที่');
+    setDisplayBadge(dose2TimeDisplay, t2Val ? `${t2Val} น.` : '', 'เลือกเวลา');
+
+    const f7Thai = formatThaiDate(followup7dDate?.value);
+    const f14Thai = formatThaiDate(followup14dDate?.value);
+    setDisplayBadge(followup7dDateDisplay, f7Thai, 'เลือกวันที่');
+    setDisplayBadge(followup14dDateDisplay, f14Thai, 'เลือกวันที่');
+
     if (dose1Print) {
-      const dStr = formatThaiDate(dose1Date?.value);
-      const tStr = dose1Time?.value;
-      if (dStr || tStr) {
-        dose1Print.textContent = `${dStr || 'วันที่ ..............'} เวลา ${tStr ? tStr + ' น.' : '........ น.'}`;
+      if (d1Thai || t1Val) {
+        dose1Print.textContent = `${d1Thai || 'วันที่ ..............'} เวลา ${t1Val ? t1Val + ' น.' : '........ น.'}`;
       } else {
         dose1Print.textContent = 'วันที่ .................. เวลา ........ น.';
       }
     }
 
     if (dose2Print) {
-      const dStr = formatThaiDate(dose2Date?.value);
-      const tStr = dose2Time?.value;
-      if (dStr || tStr) {
-        dose2Print.textContent = `${dStr || 'วันที่ ..............'} เวลา ${tStr ? tStr + ' น.' : '........ น.'}`;
+      if (d2Thai || t2Val) {
+        dose2Print.textContent = `${d2Thai || 'วันที่ ..............'} เวลา ${t2Val ? t2Val + ' น.' : '........ น.'}`;
       } else {
         dose2Print.textContent = 'วันที่ .................. เวลา ........ น.';
       }
     }
 
     if (followup7dPrint) {
-      const dStr = formatThaiDate(followup7dDate?.value);
-      followup7dPrint.textContent = dStr || '................................................';
+      followup7dPrint.textContent = f7Thai || '................................................';
     }
 
     if (followup14dPrint) {
-      const dStr = formatThaiDate(followup14dDate?.value);
-      followup14dPrint.textContent = dStr || '................................................';
+      followup14dPrint.textContent = f14Thai || '................................................';
     }
   }
+
+  // Ensure clicking anywhere on a Thai date/time wrapper opens the native picker smoothly
+  document.querySelectorAll('.thai-picker-wrap').forEach((wrap) => {
+    wrap.addEventListener('click', () => {
+      const inp = wrap.querySelector('.thai-picker-native');
+      if (inp && typeof inp.showPicker === 'function') {
+        try {
+          inp.showPicker();
+        } catch {
+          inp.focus();
+        }
+      }
+    });
+  });
 
   // Automatically calculate Follow-up 1 (+7 days) & Follow-up 2 (+14 days) dates from Dose 2 date
   function updateFollowupFromDose2() {
