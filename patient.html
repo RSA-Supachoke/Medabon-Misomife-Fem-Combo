@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <!-- Patient Verification Lock Screen (Shown first — zero sensitive medical text before unlock) -->
@@ -92,6 +92,9 @@
             <span class="patient-name-print" id="p-patient-name">........................................</span>
           </div>
         </header>
+
+        <!-- Report buttons open the clinic's LINE chat with a ready message; the patient still presses send there -->
+        <p class="report-hint no-print">ทำแต่ละขั้นแล้ว กดปุ่มในขั้นนั้นเพื่อแจ้งแพทย์ทาง LINE <strong>แล้วกด “ส่ง” ใน LINE อีกครั้ง</strong></p>
 
         <!-- Row 1: Annotated Blister Pack + Schedule -->
         <section class="top-row">
@@ -181,6 +184,7 @@
           <div class="step1-head">
             <span class="step-tag">ขั้นตอนที่ 1</span>
             <h2>รับประทานยาเม็ดแรก: Mifepristone 200 มก. จำนวน 1 เม็ด</h2>
+            <a class="report-btn no-print" data-report="ใช้ยาเม็ดที่ 1 (Mifepristone) แล้ว" target="_blank" rel="noopener">ใช้ยาเม็ดที่ 1 แล้ว · แจ้ง LINE</a>
           </div>
           <div class="step1-main">
             <ul>
@@ -196,6 +200,7 @@
           <div class="step2-head">
             <span class="step-tag step-tag-2">ขั้นตอนที่ 2</span>
             <h2>ใช้ยาชุดที่สอง: Misoprostol 200 มคก. จำนวน 4 เม็ด</h2>
+            <a class="report-btn no-print" data-report="ใช้ยาชุดที่ 2 (Misoprostol) แล้ว" target="_blank" rel="noopener">ใช้ยาชุดที่ 2 แล้ว · แจ้ง LINE</a>
           </div>
 
           <div class="interval-callout step2-pre-note">
@@ -294,6 +299,15 @@
                   <span>วันที่</span>
                   <span class="print-dt-value" id="p-followup-7d">................................................</span>
                 </div>
+                <details class="report-test no-print">
+                  <summary class="report-btn">ตรวจการตั้งครรภ์ 7 วันแล้ว · แจ้ง LINE</summary>
+                  <div class="report-results">
+                    <span>ผลที่ตรวจได้</span>
+                    <a class="report-result" data-report="ตรวจการตั้งครรภ์ซ้ำ ครบ 7 วัน ผล: 1 ขีด" target="_blank" rel="noopener">1 ขีด</a>
+                    <a class="report-result" data-report="ตรวจการตั้งครรภ์ซ้ำ ครบ 7 วัน ผล: 2 ขีด" target="_blank" rel="noopener">2 ขีด</a>
+                    <a class="report-result" data-report="ตรวจการตั้งครรภ์ซ้ำ ครบ 7 วัน ผล: ไม่แน่ใจ" target="_blank" rel="noopener">ไม่แน่ใจ</a>
+                  </div>
+                </details>
               </div>
               <p>ตรวจปัสสาวะติดตามผล ประเมินปริมาณเลือด อาการปวดท้อง และสังเกตว่าอาการตั้งครรภ์ (แพ้ท้อง/คัดเต้านม) ลดลงหรือไม่</p>
             </div>
@@ -305,6 +319,15 @@
                   <span>วันที่</span>
                   <span class="print-dt-value" id="p-followup-14d">................................................</span>
                 </div>
+                <details class="report-test no-print">
+                  <summary class="report-btn">ตรวจการตั้งครรภ์ 14 วันแล้ว · แจ้ง LINE</summary>
+                  <div class="report-results">
+                    <span>ผลที่ตรวจได้</span>
+                    <a class="report-result" data-report="ตรวจการตั้งครรภ์ซ้ำ ครบ 14 วัน ผล: 1 ขีด" target="_blank" rel="noopener">1 ขีด</a>
+                    <a class="report-result" data-report="ตรวจการตั้งครรภ์ซ้ำ ครบ 14 วัน ผล: 2 ขีด" target="_blank" rel="noopener">2 ขีด</a>
+                    <a class="report-result" data-report="ตรวจการตั้งครรภ์ซ้ำ ครบ 14 วัน ผล: ไม่แน่ใจ" target="_blank" rel="noopener">ไม่แน่ใจ</a>
+                  </div>
+                </details>
               </div>
               <p>ตรวจปัสสาวะยืนยันผล ติดตามความสมบูรณ์ของการยุติการตั้งครรภ์ตามแพทย์นัด และวางแผนการคุมกำเนิด</p>
             </div>
@@ -345,6 +368,6 @@
 
   <script src="crypto-link.js"></script>
   <script src="html2canvas.min.js"></script>
-  <script src="patient.js?v=3"></script>
+  <script src="patient.js?v=4"></script>
 </body>
 </html>

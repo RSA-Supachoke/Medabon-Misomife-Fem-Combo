@@ -105,7 +105,28 @@
     pFollowup7d?.classList.toggle('has-date', Boolean(data.f7));
     pFollowup14d?.classList.toggle('has-date', Boolean(data.f14));
     if (pClinicLine) pClinicLine.textContent = data.ln || '@166oouft';
+    renderReportButtons(data);
   }
+
+  // Report buttons: open the clinic's LINE chat with the message already typed
+  const reportLinks = document.querySelectorAll('[data-report]');
+  let reportTo = { line: '', name: '' };
+
+  function reportUrl(what) {
+    const when = new Intl.DateTimeFormat('th-TH', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date());
+    const text = [what, reportTo.name && `ชื่อ: ${reportTo.name}`, `กดแจ้งเมื่อ: ${when} น.`].filter(Boolean).join('\n');
+    return `https://line.me/R/oaMessage/${encodeURIComponent(reportTo.line)}/?${encodeURIComponent(text)}`;
+  }
+
+  function renderReportButtons(data) {
+    reportTo = { line: data.ln || '@166oouft', name: data.n || '' };
+    reportLinks.forEach((a) => { a.href = reportUrl(a.dataset.report); });
+  }
+
+  // Refresh the time in the message at the moment of pressing
+  reportLinks.forEach((a) => {
+    a.addEventListener('click', () => { a.href = reportUrl(a.dataset.report); });
+  });
 
   const token = getTokenFromHash();
   if (!token) {
