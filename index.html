@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- Floating Action Toolbar (Hidden when printing/saving PDF) -->
@@ -352,7 +352,7 @@
       </section>
 
       <!-- Footer Strip Inside A4 -->
-      <footer class="sheet-footer">
+      <footer class="sheet-footer sheet-footer-video">
         <div class="footer-clinic">
           <div class="clinic-brand">
             <strong>สถานพยาบาลผู้ดูแล: คลินิกหมอศุภโชค แก้งคร้อ</strong>
@@ -367,6 +367,11 @@
             </span>
           </div>
           <span class="disclaimer-mini">* ห้ามใช้ยาหากสงสัยท้องนอกมดลูก หรือยังไม่ได้ถอดห่วงอนามัย (IUD)</span>
+        </div>
+        <!-- Shows only the clip for the chosen method; both when none is chosen yet -->
+        <div class="video-links no-print">
+          <a class="video-link" data-video-method="m_sublingual" href="video/sublingual.mp4" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> ชมวิดีโอวิธีอมใต้ลิ้น</a>
+          <a class="video-link" data-video-method="m_vaginal" href="video/vaginal.mp4" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> ชมวิดีโอวิธีสอดช่องคลอด</a>
         </div>
       </footer>
     </article>
@@ -437,6 +442,6 @@
 
   <script src="crypto-link.js"></script>
   <script src="html2canvas.min.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

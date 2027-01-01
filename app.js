@@ -5,6 +5,9 @@
 (function () {
   'use strict';
 
+  // This script also runs inside staff/, so site pages are resolved from its own address.
+  const SITE_ROOT = new URL('.', document.currentScript.src);
+
   const printBtn = document.getElementById('print-pdf-btn');
   const saveImageBtn = document.getElementById('save-image-btn');
   const resetBtn = document.getElementById('reset-fields-btn');
@@ -228,6 +231,9 @@
 
   // Reveal ONLY the selected Step 2 method (sublingual OR vaginal)
   let selectedMethod = null;
+  const videoLinks = document.querySelectorAll('[data-video-method]');
+  // The staff page shows this sheet one folder deeper, so resolve from the site root.
+  videoLinks.forEach((a) => { a.href = new URL(a.getAttribute('href'), SITE_ROOT).href; });
 
   function setSelectedMethod(methodKey) {
     selectedMethod = methodKey;
@@ -240,6 +246,9 @@
     if (methodPlaceholder) methodPlaceholder.hidden = Boolean(methodKey);
     if (cardSublingual) cardSublingual.hidden = methodKey !== 'm_sublingual';
     if (cardVaginal) cardVaginal.hidden = methodKey !== 'm_vaginal';
+    videoLinks.forEach((a) => {
+      a.hidden = Boolean(methodKey) && a.dataset.videoMethod !== methodKey;
+    });
   }
 
   methodCheckboxes.forEach((cb) => {
