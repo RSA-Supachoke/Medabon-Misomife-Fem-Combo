@@ -110,16 +110,18 @@
 
   // Report buttons: open the clinic's LINE chat with the message already typed
   const reportLinks = document.querySelectorAll('[data-report]');
-  let reportTo = { line: '', name: '' };
+  // Always the account the staff system uses (LINE_OA in staff/inc/line.php), whichever contact the link shows
+  const REPORT_LINE = '@591ufnto';
+  let reportName = '';
 
   function reportUrl(what) {
     const when = new Intl.DateTimeFormat('th-TH', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date());
-    const text = [what, reportTo.name && `ชื่อ: ${reportTo.name}`, `กดแจ้งเมื่อ: ${when} น.`].filter(Boolean).join('\n');
-    return `https://line.me/R/oaMessage/${encodeURIComponent(reportTo.line)}/?${encodeURIComponent(text)}`;
+    const text = [what, reportName && `ชื่อ: ${reportName}`, `กดแจ้งเมื่อ: ${when} น.`].filter(Boolean).join('\n');
+    return `https://line.me/R/oaMessage/${encodeURIComponent(REPORT_LINE)}/?${encodeURIComponent(text)}`;
   }
 
   function renderReportButtons(data) {
-    reportTo = { line: data.ln || '@166oouft', name: data.n || '' };
+    reportName = data.n || '';
     reportLinks.forEach((a) => { a.href = reportUrl(a.dataset.report); });
   }
 

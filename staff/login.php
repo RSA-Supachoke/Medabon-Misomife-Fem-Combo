@@ -18,11 +18,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Always verify something so a missing user takes as long as a wrong password.
         $hash = $u['pass_hash'] ?? password_hash('x', PASSWORD_DEFAULT);
         if (password_verify((string)($_POST['password'] ?? ''), $hash) && $u) {
+            $next = ($_SESSION['next'] ?? '') === 'sheet.php' ? 'sheet.php' : 'index.php';
             session_regenerate_id(true);
             $_SESSION = ['uid' => $u['id'], 'seen' => time(), 'pw' => hash('sha256', $u['pass_hash'])];
             q('DELETE FROM mb_login_fails WHERE username=? AND ip=?', [$name, client_ip()]);
             audit('login', null, $u);
-            go('index.php');
+            go($next);
         }
         q('INSERT INTO mb_login_fails (username, ip, created_at) VALUES (?,?,?)', [$name, client_ip(), now()]);
         audit('login_fail', null, null, $name);

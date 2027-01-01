@@ -101,7 +101,7 @@ function audit(string $action, ?int $record = null, ?array $user = null, string 
 function require_login(bool $admin = false): array {
     cfg();
     $id = $_SESSION['uid'] ?? null;
-    if ($id && time() - ($_SESSION['seen'] ?? 0) > IDLE_SECONDS) { $_SESSION = []; $id = null; }
+    if ($id && time() - ($_SESSION['seen'] ?? 0) > IDLE_SECONDS) { $_SESSION = array_intersect_key($_SESSION, ['next' => 1]); $id = null; }
     $u = $id ? q('SELECT * FROM mb_users WHERE id=? AND active=1', [$id])->fetch() : false;
     // A password change invalidates every other session of that user.
     if (!$u || !hash_equals($_SESSION['pw'] ?? '', hash('sha256', $u['pass_hash']))) go('login.php');
@@ -135,6 +135,18 @@ function thai_date(string $d): string {
 }
 function thai_dt(string $d, string $t): string { return $d === '' ? '-' : thai_date($d) . ($t !== '' ? " เวลา $t น." : ''); }
 
+// --- the A4 sheet (inc/sheet-template.php), used by sheet.php and edit.php
+function sheet_html(): string {
+    ob_start();
+    require __DIR__ . '/sheet-template.php';
+    // Its scripts, styles and pictures are in the site root, one folder up.
+    return preg_replace('~\b(src|href)="(?!https?:|#|data:)(?=[\w.-]+\.(?:js|css|jpg|png)\b)~', '$1="../', (string)ob_get_clean());
+}
+function sheet_headers(): void {
+    // Saving the sheet as PNG (html2canvas) needs inline styles and data/blob images. Scripts stay restricted.
+    header("Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
+}
+
 // --- layout
 function page_top(string $title, bool $nav = true): void {
     $me = $GLOBALS['me'] ?? null; ?>
@@ -144,7 +156,7 @@ function page_top(string $title, bool $nav = true): void {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="staff.css?v=2"></head><body>
 <header><strong>ระบบข้อมูลคนไข้</strong><?php if ($nav && $me): ?>
-<nav><a href="index.php">รายชื่อ</a><a href="followup.php">ติดตาม</a><a href="edit.php">เพิ่มคนไข้</a><?php if ($me['role'] === 'admin'): ?><a href="log.php">บันทึกการเข้าดู</a><a href="line.php">แจ้งเตือน LINE</a><?php endif ?><a href="users.php">บัญชีผู้ใช้</a></nav>
+<nav><a href="index.php">รายชื่อ</a><a href="followup.php">ติดตาม</a><a href="edit.php">เพิ่มคนไข้</a><a href="sheet.php">เอกสารเปล่า</a><?php if ($me['role'] === 'admin'): ?><a href="log.php">บันทึกการเข้าดู</a><a href="line.php">แจ้งเตือน LINE</a><?php endif ?><a href="users.php">บัญชีผู้ใช้</a></nav>
 <form method="post" action="logout.php"><?= csrf_field() ?><span><?= h($me['username']) ?></span><button class="ghost">ออก</button></form><?php endif ?></header>
 <main><h1><?= h($title) ?></h1>
 <?php }

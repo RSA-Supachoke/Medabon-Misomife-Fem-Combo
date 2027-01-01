@@ -1,5 +1,5 @@
 <?php
-// Patient form drawn on the same A4 sheet the patient sees (../index.html).
+// Patient form drawn on the same A4 sheet the patient sees (inc/sheet-template.php).
 require __DIR__ . '/inc/lib.php';
 $me = require_login();
 $id = (int)($_GET['id'] ?? 0);
@@ -41,9 +41,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $d = $rec['d'] ?? $blank;
-$html = (string)file_get_contents(dirname(__DIR__) . '/index.html');
+$html = sheet_html();
 $button = '~<!-- staff-slot:button -->.*?<!-- /staff-slot:button -->~s';
-if (!preg_match($button, $html) || !str_contains($html, '<!-- staff-slot:panel -->')) fail(500, 'ไฟล์ index.html ไม่ตรงกับระบบเจ้าหน้าที่ กรุณาอัปโหลดเวอร์ชันล่าสุด');
+if (!preg_match($button, $html) || !str_contains($html, '<!-- staff-slot:panel -->')) fail(500, 'ไฟล์ sheet-template.php ไม่ตรงกับระบบเจ้าหน้าที่ กรุณาอัปโหลดเวอร์ชันล่าสุด');
 if ($rec) audit('reveal', $id); // the sheet shows the full ID and phone number
 
 ob_start(); ?>
@@ -60,11 +60,8 @@ ob_start(); ?>
 
 $html = preg_replace($button, '<button type="button" id="staff-save" class="tool-btn staff-save">บันทึกลงฐานข้อมูล</button>', $html);
 $html = str_replace('<!-- staff-slot:panel -->', $panel, $html);
-// The page lives one folder deeper than index.html.
-$html = preg_replace('~\b(src|href)="(?!https?:|#|data:)(?=[\w.-]+\.(?:js|css|jpg|png)\b)~', '$1="../', $html);
 $html = preg_replace('~<title>.*?</title>~s', '<title>' . ($rec ? 'แก้ไขข้อมูลคนไข้' : 'เพิ่มคนไข้') . ' — ระบบคนไข้</title>', $html);
 $html = str_replace('</head>', '<link rel="stylesheet" href="sheet.css"></head>', $html);
 $html = str_replace('</body>', '<script src="sheet.js"></script></body>', $html);
-// Saving the sheet as PNG (html2canvas) needs inline styles and data/blob images. Scripts stay restricted.
-header("Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
+sheet_headers();
 echo $html;
