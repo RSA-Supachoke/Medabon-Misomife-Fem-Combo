@@ -51,6 +51,20 @@
   const cardVaginal = document.getElementById('card-m_vaginal');
   const linePickBtns = document.querySelectorAll('[data-line-id]');
   const clinicLinePrint = document.getElementById('clinic-line-print');
+  const openLinkModalBtn = document.getElementById('open-link-modal-btn');
+  const linkModal = document.getElementById('link-modal');
+  const closeLinkModalBtn = document.getElementById('close-link-modal');
+  const patientLinkForm = document.getElementById('patient-link-form');
+  const clinicPatientIdInput = document.getElementById('clinic-patient-id');
+  const clinicPatientPhoneInput = document.getElementById('clinic-patient-phone');
+  const linkFormError = document.getElementById('link-form-error');
+  const generateLinkBtn = document.getElementById('generate-link-btn');
+  const generatedLinkBox = document.getElementById('generated-link-box');
+  const generatedLinkUrl = document.getElementById('generated-link-url');
+  const copyLinkBtn = document.getElementById('copy-link-btn');
+  const copyLineMsgBtn = document.getElementById('copy-line-msg-btn');
+  const testPatientLink = document.getElementById('test-patient-link');
+  const copyFeedback = document.getElementById('copy-feedback');
 
   function pad(n) {
     return String(n).padStart(2, '0');
@@ -242,7 +256,9 @@
   });
 
   // Selectable clinic LINE ID (@166oouft or @591ufnto)
+  let selectedLineId = '@166oouft';
   function setSelectedLineId(lineId) {
+    selectedLineId = lineId;
     linePickBtns.forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.lineId === lineId);
     });
@@ -254,6 +270,134 @@
   linePickBtns.forEach((btn) => {
     btn.addEventListener('click', () => setSelectedLineId(btn.dataset.lineId));
   });
+
+  // Private Patient Link Generator (AES-GCM encrypted with ID card + Phone)
+  function showLinkError(msg) {
+    if (!linkFormError) return;
+    linkFormError.textContent = msg;
+    linkFormError.hidden = !msg;
+  }
+
+  function buildPatientPageUrl(token) {
+    const base = new URL('patient.html', window.location.href);
+    base.hash = `p=${token}`;
+    return base.toString();
+  }
+
+  if (openLinkModalBtn && linkModal) {
+    openLinkModalBtn.addEventListener('click', () => {
+      showLinkError('');
+      if (generatedLinkBox) generatedLinkBox.hidden = true;
+      if (copyFeedback) copyFeedback.hidden = true;
+      linkModal.hidden = false;
+      setTimeout(() => clinicPatientIdInput?.focus(), 60);
+    });
+  }
+
+  if (closeLinkModalBtn && linkModal) {
+    closeLinkModalBtn.addEventListener('click', () => {
+      linkModal.hidden = true;
+    });
+    linkModal.addEventListener('click', (e) => {
+      if (e.target === linkModal) linkModal.hidden = true;
+    });
+  }
+
+  if (patientLinkForm) {
+    patientLinkForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showLinkError('');
+
+      if (!window.PatientLinkCrypto) {
+        showLinkError('ไม่พบระบบเข้ารหัส กรุณารีเฟรชหน้าเว็บ');
+        return;
+      }
+
+      const rawId = clinicPatientIdInput?.value || '';
+      const rawPhone = clinicPatientPhoneInput?.value || '';
+      const idDigits = window.PatientLinkCrypto.normalizeDigits(rawId);
+      const phoneDigits = window.PatientLinkCrypto.normalizeDigits(rawPhone);
+
+      if (idDigits.length !== 13) {
+        showLinkError('กรุณากรอกเลขบัตรประชาชนให้ครบ 13 หลัก');
+        clinicPatientIdInput?.focus();
+        return;
+      }
+      if (phoneDigits.length < 9 || phoneDigits.length > 10) {
+        showLinkError('กรุณากรอกเบอร์โทรศัพท์ 9–10 หลักให้ถูกต้อง');
+        clinicPatientPhoneInput?.focus();
+        return;
+      }
+
+      const payload = {
+        n: patientNameInput?.value?.trim() || '',
+        pk: currentPackMode,
+        d1d: dose1Date?.value || '',
+        d1t: dose1Time?.value || '',
+        d2d: dose2Date?.value || '',
+        d2t: dose2Time?.value || '',
+        m: selectedMethod || '',
+        f7: followup7dDate?.value || '',
+        f14: followup14dDate?.value || '',
+        ln: selectedLineId,
+      };
+
+      const origText = generateLinkBtn.textContent;
+      generateLinkBtn.disabled = true;
+      generateLinkBtn.textContent = 'กำลังเข้ารหัสลิงก์...';
+
+      try {
+        const token = await window.PatientLinkCrypto.encryptPatientPayload(payload, idDigits, phoneDigits);
+        const fullUrl = buildPatientPageUrl(token);
+        if (generatedLinkUrl) generatedLinkUrl.value = fullUrl;
+        if (testPatientLink) testPatientLink.href = fullUrl;
+        if (generatedLinkBox) generatedLinkBox.hidden = false;
+        if (copyFeedback) copyFeedback.hidden = true;
+      } catch (err) {
+        if (err?.message === 'SECURE_CONTEXT_REQUIRED') {
+          showLinkError('ระบบเข้ารหัสต้องเปิดผ่าน HTTPS (เช่น GitHub Pages) หรือ http://127.0.0.1 เท่านั้น');
+        } else {
+          showLinkError('ไม่สามารถสร้างลิงก์ได้ กรุณาตรวจสอบข้อมูลและลองใหม่อีกครั้ง');
+        }
+      } finally {
+        generateLinkBtn.disabled = false;
+        generateLinkBtn.textContent = origText;
+      }
+    });
+  }
+
+  async function copyTextWithFeedback(text, successMsg) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    if (copyFeedback) {
+      copyFeedback.textContent = successMsg;
+      copyFeedback.hidden = false;
+    }
+  }
+
+  if (copyLinkBtn && generatedLinkUrl) {
+    copyLinkBtn.addEventListener('click', () => {
+      copyTextWithFeedback(generatedLinkUrl.value, 'คัดลอกลิงก์ส่วนตัวเรียบร้อยแล้ว');
+    });
+  }
+
+  if (copyLineMsgBtn && generatedLinkUrl) {
+    copyLineMsgBtn.addEventListener('click', () => {
+      const msg =
+        `คลินิกหมอศุภโชค แก้งคร้อ ส่งเอกสารคำแนะนำการใช้ยาส่วนตัวของท่าน\n` +
+        `กรุณาเปิดลิงก์ด้านล่าง และกรอก "เลขบัตรประชาชน 13 หลัก" พร้อม "เบอร์โทรศัพท์" เพื่อยืนยันตัวตนก่อนเปิดดูเอกสารครับ:\n` +
+        `${generatedLinkUrl.value}`;
+      copyTextWithFeedback(msg, 'คัดลอกข้อความพร้อมลิงก์สำหรับส่งทาง LINE เรียบร้อยแล้ว');
+    });
+  }
 
   // Allow replacing the currently displayed pack photo with a custom photo
   if (customPhotoInput && medabonPhoto) {

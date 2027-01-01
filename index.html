@@ -28,6 +28,12 @@
         </label>
         <input type="file" id="custom-photo-input" accept="image/*" hidden />
         <button type="button" id="reset-fields-btn" class="tool-btn tool-btn-ghost">ล้างช่อง</button>
+        <button type="button" id="open-link-modal-btn" class="tool-btn tool-btn-lock" title="สร้างลิงก์ส่วนตัวให้คนไข้เปิดดูด้วยเลขบัตรประชาชนและเบอร์โทร">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+          </svg>
+          สร้างลิงก์เฉพาะคนไข้
+        </button>
         <button type="button" id="save-image-btn" class="tool-btn tool-btn-accent">
           <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/>
@@ -366,6 +372,52 @@
     </article>
   </main>
 
+  <!-- Private Patient Link Generator Modal (Clinic Side) -->
+  <div id="link-modal" class="image-modal no-print" hidden role="dialog" aria-modal="true" aria-label="สร้างลิงก์ส่วนตัวเฉพาะคนไข้">
+    <div class="image-modal-card link-modal-card">
+      <div class="image-modal-head">
+        <strong>สร้างลิงก์ส่วนตัวเฉพาะคนไข้ (ล็อกด้วยบัตรประชาชน + เบอร์โทร)</strong>
+        <button type="button" id="close-link-modal" class="modal-close-btn" aria-label="ปิดหน้าต่าง">ปิด</button>
+      </div>
+
+      <div class="link-modal-body">
+        <p class="link-modal-desc">
+          ข้อมูลทั้งหมดบนหน้าเอกสาร (ชื่อผู้รับบริการ แผงยา วันเวลา วิธีใช้ยา และ LINE คลินิก) จะถูก<strong>เข้ารหัส (AES-256)</strong>
+          คนไข้จะต้องกรอกเลขบัตรประชาชนและเบอร์โทรศัพท์ให้ตรงกันจึงจะเปิดดูเอกสารได้
+        </p>
+
+        <form id="patient-link-form" class="link-form">
+          <div class="link-field">
+            <label for="clinic-patient-id">เลขบัตรประชาชนคนไข้ (13 หลัก)</label>
+            <input type="text" id="clinic-patient-id" inputmode="numeric" maxlength="17" autocomplete="off" placeholder="เช่น 1-2345-67890-12-3 หรือกรอก 13 หลักติดกัน" required />
+          </div>
+
+          <div class="link-field">
+            <label for="clinic-patient-phone">เบอร์โทรศัพท์คนไข้ (9–10 หลัก)</label>
+            <input type="tel" id="clinic-patient-phone" inputmode="numeric" maxlength="13" autocomplete="off" placeholder="เช่น 081-234-5678 หรือ 0812345678" required />
+          </div>
+
+          <p id="link-form-error" class="link-error" hidden role="alert"></p>
+
+          <button type="submit" id="generate-link-btn" class="tool-btn tool-btn-accent link-submit-btn">
+            เข้ารหัสและสร้างลิงก์สำหรับคนไข้
+          </button>
+        </form>
+
+        <div id="generated-link-box" class="generated-link-box" hidden>
+          <label class="generated-label" for="generated-link-url">ลิงก์เฉพาะคนไข้รายนี้ (พร้อมส่งทาง LINE):</label>
+          <textarea id="generated-link-url" class="generated-url-text" rows="3" readonly></textarea>
+          <div class="generated-actions">
+            <button type="button" id="copy-link-btn" class="tool-btn tool-btn-accent">คัดลอกลิงก์</button>
+            <button type="button" id="copy-line-msg-btn" class="tool-btn tool-btn-primary">คัดลอกข้อความพร้อมลิงก์ส่ง LINE</button>
+            <a id="test-patient-link" href="#" target="_blank" rel="noopener noreferrer" class="tool-btn tool-btn-outline-dark">ทดสอบเปิดหน้าคนไข้</a>
+          </div>
+          <p id="copy-feedback" class="copy-feedback" hidden></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Mobile Image Preview Modal (Fallback for Save to Photos) -->
   <div id="image-modal" class="image-modal no-print" hidden role="dialog" aria-modal="true" aria-label="บันทึกรูปภาพลงเครื่อง">
     <div class="image-modal-card">
@@ -383,6 +435,7 @@
     </div>
   </div>
 
+  <script src="crypto-link.js"></script>
   <script src="html2canvas.min.js"></script>
   <script src="app.js"></script>
 </body>
