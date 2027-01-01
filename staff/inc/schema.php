@@ -1,0 +1,40 @@
+<?php
+return [
+"CREATE TABLE IF NOT EXISTS mb_users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  pass_hash VARCHAR(255) NOT NULL,
+  role ENUM('admin','staff') NOT NULL DEFAULT 'staff',
+  active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+"CREATE TABLE IF NOT EXISTS mb_records (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  uid CHAR(32) NOT NULL UNIQUE,
+  id_hmac CHAR(64) NOT NULL,
+  phone_hmac CHAR(64) NOT NULL,
+  data_enc TEXT NOT NULL,
+  created_by INT UNSIGNED NOT NULL,
+  created_at DATETIME NOT NULL,
+  updated_at DATETIME NOT NULL,
+  deleted_at DATETIME NULL,
+  KEY k_id (id_hmac), KEY k_phone (phone_hmac)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+"CREATE TABLE IF NOT EXISTS mb_audit (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NULL,
+  username VARCHAR(50) NOT NULL,
+  action VARCHAR(40) NOT NULL,
+  record_id INT UNSIGNED NULL,
+  ip VARCHAR(45) NOT NULL,
+  created_at DATETIME NOT NULL,
+  KEY k_record (record_id), KEY k_time (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+"CREATE TABLE IF NOT EXISTS mb_login_fails (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL,
+  ip VARCHAR(45) NOT NULL,
+  created_at DATETIME NOT NULL,
+  KEY k_time (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+];

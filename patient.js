@@ -99,6 +99,11 @@
 
     if (pFollowup7d) pFollowup7d.textContent = formatThaiDate(data.f7) || '................................................';
     if (pFollowup14d) pFollowup14d.textContent = formatThaiDate(data.f14) || '................................................';
+    // Highlight only the dates that are filled in
+    pDose1?.classList.toggle('has-date', Boolean(data.d1d || data.d1t));
+    pDose2?.classList.toggle('has-date', Boolean(data.d2d || data.d2t));
+    pFollowup7d?.classList.toggle('has-date', Boolean(data.f7));
+    pFollowup14d?.classList.toggle('has-date', Boolean(data.f14));
     if (pClinicLine) pClinicLine.textContent = data.ln || '@166oouft';
   }
 
@@ -187,7 +192,7 @@
         const canvas = await window.html2canvas(patientA4Sheet, {
           scale: 2.5,
           width: 794,
-          height: 1122,
+          height: Math.max(1122, patientA4Sheet.offsetHeight),
           windowWidth: 1200,
           backgroundColor: '#FFFFFF',
           useCORS: true,

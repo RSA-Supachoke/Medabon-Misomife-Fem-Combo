@@ -680,6 +680,21 @@ html, body {
   white-space: nowrap;
 }
 
+/* Filled-in dates and times: what the patient must act on */
+.print-dt-value.has-date {
+  padding: 0.5mm 2mm;
+  font-size: 10pt;
+  color: #3D2A00;
+  background: #FFE680;
+  border-bottom: 2px solid #E0A100;
+  border-radius: 4px;
+}
+
+.thai-picker-wrap:has(.thai-picker-display:not(.is-empty)) {
+  background: #FFE680;
+  border-color: #E0A100;
+}
+
 .fill-row-methods {
   flex-direction: row;
   align-items: center;
@@ -1585,6 +1600,12 @@ html, body {
   }
 }
 
+/* Stop phones from enlarging text on their own */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 /* ==========================================================================
    Image Export Mode (Forces Exact 2-Column A4 Layout Even on Mobile Phones)
    ========================================================================== */
@@ -1592,9 +1613,10 @@ html, body {
   width: 794px !important;
   min-width: 794px !important;
   max-width: 794px !important;
-  height: 1122px !important;
+  /* A4 at minimum; grows with the content so the footer is never cut off */
+  height: auto !important;
   min-height: 1122px !important;
-  max-height: 1122px !important;
+  max-height: none !important;
   padding: 20px 28px !important;
   border-radius: 0 !important;
   box-shadow: none !important;

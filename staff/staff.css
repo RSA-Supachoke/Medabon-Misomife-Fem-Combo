@@ -1,0 +1,23 @@
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.6 'IBM Plex Sans Thai','Sukhumvit Set',Thonburi,sans-serif;color:#1A2828;background:#E7EEED}
+header{background:#123B39;color:#EAF5F4;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:10px 20px}
+header nav{display:flex;flex-wrap:wrap;gap:4px 16px;flex:1}header a{color:#fff}header form{display:flex;gap:10px;align-items:center}
+main{max-width:960px;margin:0 auto;padding:20px 16px 60px}h1{font-size:1.5rem;margin:.2em 0 .6em}h2{font-size:1.1rem;margin:.6em 0}
+a{color:#176663}.card{background:#fff;border:1px solid #D7E3E2;border-radius:10px;padding:20px;margin-bottom:16px}
+.narrow{max-width:400px}.scroll{overflow-x:auto}
+label{display:block;font-weight:600;margin-bottom:14px}small{font-weight:400;color:#576a6a}
+input,select,textarea{display:block;width:100%;font:inherit;padding:9px 11px;margin-top:4px;border:1px solid #9DB5B2;border-radius:7px;background:#fff;color:inherit}
+:focus-visible{outline:3px solid #E0922F;outline-offset:1px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 18px;align-items:end}
+button,.btn{display:inline-block;font:inherit;font-weight:600;padding:9px 18px;border:1px solid #176663;border-radius:7px;background:#176663;color:#fff;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.6}.ghost{background:#fff;color:#176663}header .ghost{padding:3px 12px}
+.search{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.search input{flex:1 1 240px;width:auto;margin:0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #E4ECEB;white-space:nowrap}th{font-size:.9rem;color:#425555}
+dl{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:8px 20px;margin:0 0 18px}dt{color:#425555}dd{margin:0;font-weight:600;overflow-wrap:anywhere}.pre{white-space:pre-wrap;font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:10px}.err,.ok{padding:10px 14px;border-radius:7px}.err{background:#FDF2F2;color:#741B14}.ok{background:#EFF8F4;color:#15593C}
+.danger button{border-color:#B83227;color:#B83227}
+.late{border-color:#B83227}.late h2{color:#741B14}.card h2{margin-top:0}summary{font-weight:700;cursor:pointer}.none{margin:0;color:#576a6a}
+.fu{list-style:none;margin:0;padding:0}.fu li{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 0;border-top:1px solid #E4ECEB}
+.fu-when{flex:0 0 120px}.fu-who{flex:1 1 220px;overflow-wrap:anywhere}.fu-when span,.fu-who span{display:block;font-size:.9rem;color:#425555}.fu-who a{font-weight:600}
+.fu-who .fu-miss{color:#8A4B08}.fu-who .fu-done{color:#15593C}.fu button,.fu .btn{padding:7px 12px}
+@media(max-width:700px){header{justify-content:space-between;padding:10px 16px}header nav{order:3;flex:1 0 100%}}

@@ -121,6 +121,12 @@
     setDisplayBadge(followup7dDateDisplay, f7Thai, 'เลือกวันที่');
     setDisplayBadge(followup14dDateDisplay, f14Thai, 'เลือกวันที่');
 
+    // Highlight only the dates that are filled in
+    dose1Print?.classList.toggle('has-date', Boolean(d1Thai || t1Val));
+    dose2Print?.classList.toggle('has-date', Boolean(d2Thai || t2Val));
+    followup7dPrint?.classList.toggle('has-date', Boolean(f7Thai));
+    followup14dPrint?.classList.toggle('has-date', Boolean(f14Thai));
+
     if (dose1Print) {
       if (d1Thai || t1Val) {
         dose1Print.textContent = `${d1Thai || 'วันที่ ..............'} เวลา ${t1Val ? t1Val + ' น.' : '........ น.'}`;
@@ -288,7 +294,7 @@
   }
 
   function buildPatientPageUrl(token) {
-    const base = new URL('patient.html', window.location.href);
+    const base = new URL('patient.html', SITE_ROOT);
     base.hash = `p=${token}`;
     return base.toString();
   }
@@ -456,7 +462,7 @@
         const canvas = await window.html2canvas(a4Sheet, {
           scale: 2.5,
           width: 794,
-          height: 1122,
+          height: Math.max(1122, a4Sheet.offsetHeight),
           windowWidth: 1200,
           backgroundColor: '#FFFFFF',
           useCORS: true,
