@@ -9,6 +9,10 @@
   const saveImageBtn = document.getElementById('save-image-btn');
   const resetBtn = document.getElementById('reset-fields-btn');
   const a4Sheet = document.querySelector('.a4-sheet');
+  const imageModal = document.getElementById('image-modal');
+  const closeImageModalBtn = document.getElementById('close-image-modal');
+  const exportedPreviewImg = document.getElementById('exported-preview-img');
+  const modalDownloadLink = document.getElementById('modal-download-link');
   const customPhotoInput = document.getElementById('custom-photo-input');
   const medabonPhoto = document.getElementById('medabon-photo');
   const misomifePhoto = document.getElementById('misomife-photo');
@@ -267,6 +271,19 @@
     });
   }
 
+  if (closeImageModalBtn && imageModal) {
+    closeImageModalBtn.addEventListener('click', () => {
+      imageModal.hidden = true;
+    });
+    imageModal.addEventListener('click', (e) => {
+      if (e.target === imageModal) imageModal.hidden = true;
+    });
+  }
+
+  function isMobileDevice() {
+    return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  }
+
   if (saveImageBtn && a4Sheet) {
     saveImageBtn.addEventListener('click', async () => {
       if (typeof window.html2canvas !== 'function') {
@@ -274,7 +291,7 @@
         return;
       }
 
-      const origText = saveImageBtn.textContent;
+      const origHTML = saveImageBtn.innerHTML;
       saveImageBtn.disabled = true;
       saveImageBtn.textContent = 'กำลังสร้างรูปภาพ...';
 
@@ -282,10 +299,12 @@
       a4Sheet.classList.add('export-mode');
 
       try {
-        // Wait briefly for layout reflow in export-mode
-        await new Promise((r) => setTimeout(r, 80));
+        await new Promise((r) => setTimeout(r, 100));
         const canvas = await window.html2canvas(a4Sheet, {
           scale: 2.5,
+          width: 794,
+          height: 1122,
+          windowWidth: 1200,
           backgroundColor: '#FFFFFF',
           useCORS: true,
           logging: false,
@@ -296,9 +315,39 @@
             ? 'misomife-fem-guide-A4.png'
             : 'medabon-guide-A4.png';
 
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png', 1.0));
+        const dataUrl = canvas.toDataURL('image/png', 1.0);
+
+        // On iPhone / Android: open native Share Sheet so user can tap "Save Image" to Photos or send via LINE
+        if (isMobileDevice() && blob && navigator.canShare) {
+          const pngFile = new File([blob], fileName, { type: 'image/png' });
+          if (navigator.canShare({ files: [pngFile] })) {
+            try {
+              await navigator.share({
+                files: [pngFile],
+                title: 'คำแนะนำการใช้ยา คลินิกหมอศุภโชค แก้งคร้อ',
+              });
+              return;
+            } catch (shareErr) {
+              // If user cancelled share sheet, don't force an extra popup
+              if (shareErr?.name === 'AbortError') return;
+            }
+          }
+        }
+
+        // Mobile fallback: show preview modal so user can long-press -> "Save to Photos"
+        if (isMobileDevice() && imageModal && exportedPreviewImg && modalDownloadLink) {
+          exportedPreviewImg.src = dataUrl;
+          modalDownloadLink.href = dataUrl;
+          modalDownloadLink.download = fileName;
+          imageModal.hidden = false;
+          return;
+        }
+
+        // Desktop: instant PNG download
         const link = document.createElement('a');
         link.download = fileName;
-        link.href = canvas.toDataURL('image/png', 1.0);
+        link.href = dataUrl;
         document.body.appendChild(link);
         link.click();
         link.remove();
@@ -308,7 +357,7 @@
       } finally {
         a4Sheet.classList.remove('export-mode');
         saveImageBtn.disabled = false;
-        saveImageBtn.textContent = origText;
+        saveImageBtn.innerHTML = origHTML;
       }
     });
   }
