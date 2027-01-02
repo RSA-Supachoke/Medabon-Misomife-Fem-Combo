@@ -9,6 +9,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=5" />
+  <style>
+    .aftercare-link { padding: 16px 16px 0; text-align: center; }
+    .aftercare-link .tool-btn { background: var(--primary-dark); color: #FFFFFF; min-height: 48px; padding: 10px 20px; font-size: 16px; line-height: 1.4; text-decoration: none; justify-content: center; white-space: normal; }
+  </style>
 </head>
 <body>
   <!-- Patient Verification Lock Screen (Shown first — zero sensitive medical text before unlock) -->
@@ -75,6 +79,11 @@
         </div>
       </div>
     </div>
+
+    <!-- Outside the A4 sheet, so the saved PNG and the printout stay the same -->
+    <nav class="aftercare-link no-print" aria-label="คำแนะนำเพิ่มเติม">
+      <a class="tool-btn" href="contraception.html" target="_blank" rel="noopener">ดูแลตัวเองหลังยุติการตั้งครรภ์และคุมกำเนิด</a>
+    </nav>
 
     <main class="sheet-stage">
       <article class="a4-sheet" id="patient-a4-sheet" aria-label="ใบคำแนะนำการใช้ยาเฉพาะผู้รับบริการ">
