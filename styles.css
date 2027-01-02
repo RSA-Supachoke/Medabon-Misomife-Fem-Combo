@@ -1286,11 +1286,31 @@ html, body {
   text-decoration: none;
   cursor: pointer;
   list-style: none;
+  /* Blinking red frame: a shadow, so nothing moves */
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 5px #E00000;
+  animation: report-blink 1s step-end infinite;
+}
+
+@keyframes report-blink {
+  60% {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .report-btn {
+    animation: none;
+  }
 }
 
 .step1-head .report-btn,
 .step2-head .report-btn {
   margin-left: auto;
+}
+
+/* Room for the red frame between the date and the text below */
+.report-test {
+  margin: 8px 0;
 }
 
 .report-btn::-webkit-details-marker {
