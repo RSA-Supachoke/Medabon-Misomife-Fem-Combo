@@ -16,7 +16,7 @@ const ACTIONS = [
     'line_set' => 'ตั้งค่า LINE', 'line_test' => 'ทดสอบส่ง LINE', 'line_sent' => 'ส่งแจ้งเตือน LINE', 'line_fail' => 'ส่งแจ้งเตือน LINE ไม่สำเร็จ',
     'user_add' => 'เพิ่มผู้ใช้', 'user_toggle' => 'เปิด/ปิดผู้ใช้', 'password' => 'เปลี่ยนรหัสผ่าน',
     'intake_view' => 'เปิดแบบฟอร์มคนไข้', 'intake_edit' => 'แก้ไขแบบฟอร์มคนไข้', 'intake_pick' => 'เลือกคนไข้จากแบบฟอร์ม',
-    'intake_link' => 'คัดลอกลิงก์แบบฟอร์ม', 'intake_delete' => 'ลบแบบฟอร์มคนไข้',
+    'intake_review' => 'ตรวจแบบฟอร์มแล้ว', 'intake_link' => 'คัดลอกลิงก์แบบฟอร์ม', 'intake_delete' => 'ลบแบบฟอร์มคนไข้',
 ];
 
 date_default_timezone_set('Asia/Bangkok');
@@ -157,9 +157,9 @@ function page_top(string $title, bool $nav = true): void {
 <html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= h($title) ?> — ระบบคนไข้</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="staff.css?v=2"></head><body>
+<link rel="stylesheet" href="staff.css?v=3"></head><body>
 <header><strong>ระบบข้อมูลคนไข้</strong><?php if ($nav && $me): ?>
-<nav><a href="index.php">รายชื่อ</a><a href="intakes.php">แบบฟอร์มคนไข้</a><a href="followup.php">ติดตาม</a><a href="edit.php">เพิ่มคนไข้</a><a href="sheet.php">เอกสารเปล่า</a><?php if ($me['role'] === 'admin'): ?><a href="log.php">บันทึกการเข้าดู</a><a href="line.php">แจ้งเตือน LINE</a><?php endif ?><a href="users.php">บัญชีผู้ใช้</a></nav>
+<nav><a href="index.php">คนไข้</a><a href="followup.php">ติดตาม</a><a href="settings.php">ตั้งค่า</a></nav>
 <form method="post" action="logout.php"><?= csrf_field() ?><span><?= h($me['username']) ?></span><button class="ghost">ออก</button></form><?php endif ?></header>
 <main><h1><?= h($title) ?></h1>
 <?php }

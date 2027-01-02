@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $from = $rec || post('intake') === '' ? null : intake_by_id((int)post('intake'));
     if ($err === '' && post('intake') !== '' && !$rec) {
         if (!$from) $err = 'ไม่พบแบบฟอร์มที่เลือก กรุณาเลือกชื่อใหม่';
-        elseif ($from['linked']) $err = 'แบบฟอร์มนี้มีเอกสารแล้ว กรุณาเปิดจากรายชื่อ';
+        elseif ($from['linked']) $err = 'แบบฟอร์มนี้มีเอกสารแล้ว กรุณาเปิดจากหน้าคนไข้';
         elseif (!hash_equals($from['id_hmac'], blind('id', $d['id']))) $err = 'เลขบัตรไม่ตรงกับแบบฟอร์มของชื่อที่เลือก กรุณาเลือกชื่อใหม่ หรือแก้เลขบัตรในแบบฟอร์มก่อน';
     }
     header('Content-Type: application/json; charset=utf-8');
@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $d = $rec['d'] ?? $blank;
 $joined = $rec ? intake_for_record($id) : null;
-$info = $joined ? ['id' => (int)$joined['id'], 'alerts' => intake_alerts($joined['d']['f']), 'ga' => intake_ga($joined['d']['f']), 'missing' => intake_missing($joined['d']['f'], intake_slots((int)$joined['id']))] : null;
+$info = $joined ? ['id' => (int)$joined['id'], 'alerts' => intake_alerts($joined['d']['f']), 'ga' => intake_ga($joined['d']['f']), 'missing' => intake_missing($joined['d']['f'], intake_slots((int)$joined['id'])), 'reviewed' => intake_reviewed($joined)] : null;
 $html = sheet_html();
 $button = '~<!-- staff-slot:button -->.*?<!-- /staff-slot:button -->~s';
 if (!preg_match($button, $html) || !str_contains($html, '<!-- staff-slot:panel -->')) fail(500, 'ไฟล์ sheet-template.php ไม่ตรงกับระบบเจ้าหน้าที่ กรุณาอัปโหลดเวอร์ชันล่าสุด');
@@ -60,7 +60,7 @@ if ($rec) audit('reveal', $id); // the sheet shows the full ID and phone number
 
 ob_start(); ?>
 <section class="staff-panel no-print" id="staff-panel" aria-label="ข้อมูลสำหรับเจ้าหน้าที่" data-id="<?= $id ?: '' ?>" data-csrf="<?= csrf() ?>" data-pick="<?= $rec ? '' : ((int)($_GET['intake'] ?? 0) ?: '') ?>" data-info="<?= $info ? h(json_encode($info, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)) : '' ?>" data-record="<?= h(json_encode($d, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)) ?>">
-  <div class="staff-panel-head"><strong id="staff-title"><?= $rec ? 'แก้ไขข้อมูลคนไข้' : 'เพิ่มคนไข้' ?></strong><span><a href="followup.php">ติดตาม</a> · <a href="index.php">รายชื่อคนไข้</a></span></div>
+  <div class="staff-panel-head"><strong id="staff-title"><?= $rec ? 'แก้ไขข้อมูลคนไข้' : 'เพิ่มคนไข้' ?></strong><span><a href="followup.php">ติดตาม</a> · <a href="index.php">คนไข้</a></span></div>
   <div class="staff-fields">
     <label>เลขบัตรประชาชน (13 หลัก)<input id="staff-id" inputmode="numeric" maxlength="20" autocomplete="off"></label>
     <label>เบอร์โทรศัพท์<input id="staff-ph" type="tel" maxlength="15" autocomplete="off"></label>
@@ -75,6 +75,6 @@ $html = preg_replace($button, '<button type="button" id="staff-save" class="tool
 $html = str_replace('<!-- staff-slot:panel -->', $panel, $html);
 $html = preg_replace('~<title>.*?</title>~s', '<title>' . ($rec ? 'แก้ไขข้อมูลคนไข้' : 'เพิ่มคนไข้') . ' — ระบบคนไข้</title>', $html);
 $html = str_replace('</head>', '<link rel="stylesheet" href="sheet.css?v=2"></head>', $html);
-$html = str_replace('</body>', '<script src="sheet.js?v=2"></script><script src="picker.js?v=1"></script></body>', $html);
+$html = str_replace('</body>', '<script src="sheet.js?v=3"></script><script src="picker.js?v=2"></script></body>', $html);
 sheet_headers();
 echo $html;

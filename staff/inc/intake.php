@@ -99,6 +99,8 @@ function intake_ga(array $f): string {
 // --- storage
 const INTAKE_SELECT = 'SELECT i.*, (SELECT r.id FROM mb_records r WHERE r.id=i.record_id AND r.deleted_at IS NULL) AS linked FROM mb_intakes i WHERE i.deleted_at IS NULL';
 function intake_open(array $row): array { return $row + ['d' => unseal($row['data_enc'], $row['uid'])]; }
+// Checked by the doctor. Any later change to the answers bumps ver and needs a new check.
+function intake_reviewed(array $r): bool { return $r['status'] === 'submitted' && ($r['d']['review']['ver'] ?? 0) === (int)$r['ver']; }
 function intake_slots(int $id): array { return array_map('intval', q('SELECT slot FROM mb_intake_files WHERE intake_id=?', [$id])->fetchAll(PDO::FETCH_COLUMN)); }
 function intake_by_id(int $id): ?array { $r = q(INTAKE_SELECT . ' AND i.id=?', [$id])->fetch(); return $r ? intake_open($r) : null; }
 function intake_for_record(int $record): ?array { $r = q(INTAKE_SELECT . ' AND i.record_id=? ORDER BY i.id DESC LIMIT 1', [$record])->fetch(); return $r ? intake_open($r) : null; }

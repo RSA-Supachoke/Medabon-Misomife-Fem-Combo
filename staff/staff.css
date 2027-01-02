@@ -21,3 +21,11 @@ dl{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:8px 20px;margin
 .fu-when{flex:0 0 120px}.fu-who{flex:1 1 220px;overflow-wrap:anywhere}.fu-when span,.fu-who span{display:block;font-size:.9rem;color:#425555}.fu-who a{font-weight:600}
 .fu-who .fu-miss{color:#8A4B08}.fu-who .fu-done{color:#15593C}.fu button,.fu .btn{padding:7px 12px}
 @media(max-width:700px){header{justify-content:space-between;padding:10px 16px}header nav{order:3;flex:1 0 100%}}
+.start{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center}.start strong,.start span{display:block}.start span{color:#425555}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.tabs a{padding:6px 12px;border:1px solid #9DB5B2;border-radius:999px;background:#fff;text-decoration:none}.tabs a[aria-current]{background:#176663;border-color:#176663;color:#fff}
+.flow li:first-child{border-top:0}.flow .fu-who a{font-size:1.05rem}.flow .urgent .fu-who span{color:#8A2A0B;font-weight:600}
+.pill{flex:0 0 118px;text-align:center;font-size:.85rem;font-weight:600;padding:3px 8px;border-radius:999px;background:#E4ECEB;color:#2C4242}.s-review{background:#FFF1D0;color:#6B4605}.s-doc{background:#DCEBFA;color:#17456F}.s-follow{background:#FBE3DC;color:#7A2A12}.s-done{background:#DDF2E7;color:#15593C}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 16px;padding:0}.steps li{background:#fff;border:1px solid #D7E3E2;border-radius:8px;padding:10px 14px}.steps strong,.steps span{display:block}.steps span{font-size:.9rem;color:#425555}.steps .ok-step{background:#EFF8F4;border-color:#8CC7AC}.steps .ok-step strong::after{content:" \2713"}
+.alerts{margin:0 0 12px;padding-left:20px;color:#741B14;font-weight:600}.links{list-style:none}.links li{padding:12px 0;border-top:1px solid #E4ECEB}.links li:first-child{border-top:0}.links a{font-weight:600}.links span{display:block;font-size:.9rem;color:#425555}
+.fu li:target{background:#FFF8EA;outline:2px solid #E0922F}
+@media(max-width:700px){.pill{flex:0 0 auto}.flow .fu-who{flex:1 0 100%;order:2}.flow .btn,.flow button{order:3;width:100%;text-align:center}}

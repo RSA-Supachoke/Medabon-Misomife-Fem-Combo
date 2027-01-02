@@ -13,7 +13,7 @@ $late = count($lists['late']);
 $due = count($lists['today']);
 if ($late + $due === 0) exit;
 // Counts only: patient names and medicines are never sent through LINE.
-$err = line_push($s, 'นัดติดตามคนไข้ ' . thai_date($today) . "\nวันนี้ $due นัด\nเลยกำหนด ยังไม่ได้ติดตาม $late นัด\n\nเปิดดูรายชื่อ (ต้องเข้าสู่ระบบ)\nhttps://medabon-misomife-fem-combo.webappthink.com/staff/followup.php");
+$err = line_push($s, 'นัดติดตามคนไข้ ' . thai_date($today) . "\nวันนี้ $due นัด\nเลยกำหนด ยังไม่ได้ติดตาม $late นัด\n\nเปิดดูรายชื่อ (ต้องเข้าสู่ระบบ)\nhttps://kkrsaopd.webappthink.com/staff/followup.php");
 audit($err === '' ? 'line_sent' : 'line_fail', null, null, 'ระบบ');
 if ($err !== '') { echo $err, "\n"; exit(1); }
 $s['sent'] = $today;

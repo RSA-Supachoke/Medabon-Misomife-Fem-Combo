@@ -46,7 +46,7 @@ function show_list(array $items): void {
             'miss' => 'ติดต่อไม่ได้ ' . (int)$fu['miss'] . ' ครั้ง ล่าสุด',
             default => '',
         }; ?>
-<li><div class="fu-when"><strong><?= h(thai_date($moved ? $i['due'] : $i['date'])) ?></strong><span><?= $moved ? 'ส่งใหม่ (นัดเดิม ' . h(thai_date($i['date'])) . ')' : ($i['time'] !== '' ? h($i['time']) . ' น.' : 'ไม่ระบุเวลา') ?></span></div>
+<li id="f-<?= (int)$i['id'] ?>-<?= h($i['ev']) ?>"><div class="fu-when"><strong><?= h(thai_date($moved ? $i['due'] : $i['date'])) ?></strong><span><?= $moved ? 'ส่งใหม่ (นัดเดิม ' . h(thai_date($i['date'])) . ')' : ($i['time'] !== '' ? h($i['time']) . ' น.' : 'ไม่ระบุเวลา') ?></span></div>
 <div class="fu-who"><a href="view.php?id=<?= (int)$i['id'] ?>"><?= h($i['d']['n']) ?></a><span><?= h($i['label']) ?> · <?= h(PACKS[$i['d']['pk']]) ?></span>
 <?php if ($fu): ?><span class="<?= $done ? 'fu-done' : 'fu-miss' ?>"><?= h($state) ?> <?= h(thai_dt($fu['at'], substr($fu['at'], 11, 5))) ?> โดย <?= h($fu['by']) ?></span><?php endif ?></div>
 <form method="post" class="row"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$i['id'] ?>"><input type="hidden" name="ev" value="<?= h($i['ev']) ?>"><input type="hidden" name="slot" value="<?= h($i['slot']) ?>">

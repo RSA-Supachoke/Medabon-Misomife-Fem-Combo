@@ -75,7 +75,7 @@
     link.textContent = 'เปิดแบบฟอร์มของคนไข้';
     head.append(link, r.ga ? ' · อายุครรภ์ ' + r.ga : '');
     box.replaceChildren(head);
-    const lines = r.alerts.concat(r.missing.length ? ['แบบฟอร์มยังไม่ครบ ขาดส่วนที่ ' + r.missing.join(', ')] : []);
+    const lines = r.alerts.concat(r.reviewed ? [] : ['แพทย์ยังไม่ได้ตรวจแบบฟอร์มนี้'],r.missing.length ? ['แบบฟอร์มยังไม่ครบ ขาดส่วนที่ ' + r.missing.join(', ')] : []);
     if (lines.length) {
       const ul = document.createElement('ul');
       ul.append(...lines.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
@@ -84,13 +84,17 @@
     box.hidden = false;
   }
   if (panel.dataset.info) showInfo(JSON.parse(panel.dataset.info));
+  else if (!panel.dataset.pick) {
+    $('intake-info').append(Object.assign(document.createElement('p'), { textContent: 'ยังไม่มีแบบฟอร์ม OPD ให้ตรวจอายุครรภ์ การแพ้ยา และข้อห้ามใช้ยาก่อนให้ยา' }));
+    $('intake-info').hidden = false;
+  }
 
   // Called by picker.js, or on load from edit.php?intake=
   window.staffPick = async (id) => {
     try {
       const r = await send('intake.php?id=' + id, { do: 'pick' });
       if (r.error) throw new Error(r.error);
-      if (r.linked) { say('แบบฟอร์มนี้มีเอกสารแล้ว กรุณาเปิดจากหน้าแบบฟอร์มคนไข้', true); return; }
+      if (r.linked) { say('แบบฟอร์มนี้มีเอกสารแล้ว กรุณาเปิดจากหน้าคนไข้', true); return; }
       for (const [k, v] of Object.entries({ n: r.n, id: r.idn, ph: r.ph })) {
         inputs[k].value = v;
         inputs[k].dispatchEvent(new Event('input'));

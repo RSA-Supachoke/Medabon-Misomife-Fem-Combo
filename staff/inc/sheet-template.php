@@ -50,7 +50,7 @@
         <!-- staff/edit.php reuses this page and replaces the marked slots -->
         <!-- staff-slot:button -->
         <!-- Full address: the staff system needs PHP, so it runs only on this host, not on GitHub Pages -->
-        <a href="https://medabon-misomife-fem-combo.webappthink.com/staff/" target="_blank" rel="noopener" class="tool-btn tool-btn-ghost" style="text-decoration: none">
+        <a href="https://kkrsaopd.webappthink.com/staff/" target="_blank" rel="noopener" class="tool-btn tool-btn-ghost" style="text-decoration: none">
           <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
           </svg>

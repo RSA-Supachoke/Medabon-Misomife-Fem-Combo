@@ -6,4 +6,4 @@ require_login();
 unset($_SESSION['next']);
 sheet_headers();
 // Choosing a name here opens that patient's own sheet (edit.php).
-echo str_replace(['</head>', '</body>'], ['<link rel="stylesheet" href="sheet.css?v=2"></head>', '<script src="picker.js?v=1"></script></body>'], sheet_html());
+echo str_replace(['</head>', '</body>'], ['<link rel="stylesheet" href="sheet.css?v=2"></head>', '<script src="picker.js?v=2"></script></body>'], sheet_html());

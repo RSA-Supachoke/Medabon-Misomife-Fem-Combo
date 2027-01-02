@@ -6,29 +6,34 @@ const EVENTS = [
 ];
 function slot(array $d, string $ev): string { [, $date, $time] = EVENTS[$ev]; return trim($d[$date] . ' ' . ($time ? $d[$time] : '')); }
 
-// Returns [lists by due group, number of patients without any date].
-function followups(): array {
+// One patient's appointments with the result and due group of each.
+function record_events(int $id, array $d): array {
     $today = date('Y-m-d');
     $week = date('Y-m-d', strtotime('+7 days'));
+    $out = [];
+    foreach (EVENTS as $ev => [$label, $dateKey, $timeKey]) {
+        $date = $d[$dateKey];
+        if ($date === '') continue;
+        $slot = slot($d, $ev);
+        // A result belongs to one date: moving the appointment makes it due again.
+        $fu = ($d['fu'][$ev]['slot'] ?? '') === $slot ? $d['fu'][$ev] : null;
+        // "Send again tomorrow" moves only the follow-up, not the date on the patient's sheet.
+        $due = $fu['next'] ?? $date;
+        $group = ($fu['s'] ?? '') === 'done' ? 'done' : ($due < $today ? 'late' : ($due === $today ? 'today' : ($due <= $week ? 'week' : 'later')));
+        $out[] = ['group' => $group, 'id' => $id, 'd' => $d, 'ev' => $ev, 'label' => $label, 'slot' => $slot, 'date' => $date, 'due' => $due, 'time' => $timeKey ? $d[$timeKey] : '', 'fu' => $fu];
+    }
+    return $out;
+}
+
+// Returns [lists by due group, number of patients without any date].
+function followups(): array {
     $lists = ['late' => [], 'today' => [], 'week' => [], 'later' => [], 'done' => []];
     $undated = 0;
     $found = q('SELECT * FROM mb_records WHERE deleted_at IS NULL');
     while ($r = $found->fetch()) {
-        $d = unseal($r['data_enc'], $r['uid']);
-        $any = false;
-        foreach (EVENTS as $ev => [$label, $dateKey, $timeKey]) {
-            $date = $d[$dateKey];
-            if ($date === '') continue;
-            $any = true;
-            $slot = slot($d, $ev);
-            // A result belongs to one date: moving the appointment makes it due again.
-            $fu = ($d['fu'][$ev]['slot'] ?? '') === $slot ? $d['fu'][$ev] : null;
-            // "Send again tomorrow" moves only the follow-up, not the date on the patient's sheet.
-            $due = $fu['next'] ?? $date;
-            $group = ($fu['s'] ?? '') === 'done' ? 'done' : ($due < $today ? 'late' : ($due === $today ? 'today' : ($due <= $week ? 'week' : 'later')));
-            $lists[$group][] = ['id' => $r['id'], 'd' => $d, 'ev' => $ev, 'label' => $label, 'slot' => $slot, 'date' => $date, 'due' => $due, 'time' => $timeKey ? $d[$timeKey] : '', 'fu' => $fu];
-        }
-        if (!$any) $undated++;
+        $events = record_events((int)$r['id'], unseal($r['data_enc'], $r['uid']));
+        foreach ($events as $e) $lists[$e['group']][] = $e;
+        if (!$events) $undated++;
     }
     foreach ($lists as $k => &$l) usort($l, $k === 'done' ? fn($a, $b) => $b['fu']['at'] <=> $a['fu']['at'] : fn($a, $b) => [$a['due'], $a['slot'], $a['id']] <=> [$b['due'], $b['slot'], $b['id']]);
     unset($l);

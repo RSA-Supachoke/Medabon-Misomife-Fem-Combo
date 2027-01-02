@@ -1,0 +1,7 @@
+# This site has moved. Links already sent to patients keep working: the browser
+# carries the part after # over to the new address.
+# GET only, so a form that was open before the move can still be saved.
+RewriteEngine On
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.*)$ https://kkrsaopd.webappthink.com/$1 [R=302,L]

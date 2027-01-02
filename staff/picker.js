@@ -42,7 +42,7 @@
       const name = document.createElement('strong');
       name.textContent = p.n || '(ยังไม่ใส่ชื่อ)';
       const more = document.createElement('span');
-      more.textContent = `บัตรลงท้าย ${p.last4} · ${p.date} · ${p.done ? 'ส่งแล้ว' : 'ยังไม่ส่ง'}`;
+      more.textContent = `บัตรลงท้าย ${p.last4} · ${p.date} · ${p.state}`;
       li.append(name, more);
       li.addEventListener('pointerdown', (e) => e.preventDefault()); // keep focus so the click lands
       li.addEventListener('click', () => choose(p));
