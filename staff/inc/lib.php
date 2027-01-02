@@ -157,9 +157,9 @@ function page_top(string $title, bool $nav = true): void {
 <html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= h($title) ?> — ระบบคนไข้</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="staff.css?v=4"></head><body>
+<link rel="stylesheet" href="staff.css?v=5"></head><body>
 <header><strong>ระบบข้อมูลคนไข้</strong><?php if ($nav && $me): ?>
-<nav><a href="index.php">คนไข้</a><a href="followup.php">ติดตาม</a><a href="settings.php">ตั้งค่า</a></nav>
+<nav><a href="index.php">คนไข้</a><a href="followup.php">ติดตาม</a><a href="settings.php">ตั้งค่า</a><a href="help.php">คู่มือ</a></nav>
 <form method="post" action="logout.php"><?= csrf_field() ?><span><?= h($me['username']) ?></span><button class="ghost">ออก</button></form><?php endif ?></header>
 <main><h1><?= h($title) ?></h1>
 <?php }
