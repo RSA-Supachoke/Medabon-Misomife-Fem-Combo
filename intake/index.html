@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
 <!-- staff-slot -->
@@ -116,10 +116,17 @@
       <div class="ref-pill" id="success-ref">รหัสอ้างอิง: -</div>
       <p id="success-message" class="success-text">คลินิกได้รับข้อมูลของท่านแล้ว หากต้องการแก้ไข ใช้ลิงก์ด้านล่างได้จนกว่าคลินิกจะเริ่มให้บริการ</p>
       <div class="link-box">
+        <div class="link-steps">
+          <strong>เก็บลิงก์นี้ไว้ใน LINE เพื่อกลับมาแก้ไข</strong>
+          <ol>
+            <li>กด "คัดลอกลิงก์"</li>
+            <li>เปิดแชท LINE ที่คุยกับคลินิก แล้ววางลิงก์และกดส่ง</li>
+          </ol>
+        </div>
         <label class="field-label" for="success-link">ลิงก์สำหรับกลับมาแก้ไข</label>
         <textarea class="input" id="success-link" data-edit-link rows="3" readonly></textarea>
         <button type="button" class="btn btn-primary" data-copy-link>คัดลอกลิงก์</button>
-        <p class="hint">เก็บลิงก์นี้ไว้ในแชทไลน์ส่วนตัวของท่าน เปิดลิงก์แล้วใส่เลขบัตรประชาชนเพื่อแก้ไข อย่าส่งให้ผู้อื่น</p>
+        <p class="hint">เมื่อต้องการแก้ไข เปิดลิงก์จากแชท LINE แล้วใส่เลขบัตรประชาชน อย่าส่งลิงก์ให้ผู้อื่นนอกจากคลินิก</p>
       </div>
       <div class="submit-actions">
         <button type="button" id="btn-print-opd" class="btn btn-secondary">พิมพ์ / บันทึกเวชระเบียน OPD (A4 PDF)</button>
@@ -1078,15 +1085,22 @@
       <div class="example-modal-head"><strong id="link-modal-title">บันทึกแล้ว ยังไม่ได้ส่งให้คลินิก</strong>
         <button type="button" class="example-modal-close" id="link-modal-close">กรอกต่อ</button></div>
       <div class="example-modal-body"><div class="link-box">
+        <div class="link-steps">
+          <strong>เก็บลิงก์นี้ไว้ใน LINE เพื่อกลับมาแก้ไข</strong>
+          <ol>
+            <li>กด "คัดลอกลิงก์"</li>
+            <li>เปิดแชท LINE ที่คุยกับคลินิก แล้ววางลิงก์และกดส่ง</li>
+          </ol>
+        </div>
         <label class="field-label" for="draft-link">ลิงก์สำหรับกลับมาแก้ไข</label>
         <textarea class="input" id="draft-link" data-edit-link rows="3" readonly></textarea>
         <button type="button" class="btn btn-primary" data-copy-link>คัดลอกลิงก์</button>
-        <p class="hint">เก็บลิงก์นี้ไว้ในแชทไลน์ส่วนตัวของท่าน เปิดลิงก์แล้วใส่เลขบัตรประชาชนเพื่อแก้ไข อย่าส่งให้ผู้อื่น</p>
+        <p class="hint">เมื่อต้องการแก้ไข เปิดลิงก์จากแชท LINE แล้วใส่เลขบัตรประชาชน อย่าส่งลิงก์ให้ผู้อื่นนอกจากคลินิก</p>
       </div></div>
     </div>
   </div>
 
   <script src="config.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

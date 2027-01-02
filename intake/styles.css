@@ -1484,3 +1484,5 @@ body.staff .patient-only, body.staff #btn-save-draft, body.staff #btn-reset-form
 body.locked .clinic-banner, body.locked .step-pills, body.locked #btn-save-draft, body.locked #btn-reset-form,
 body.sent #btn-save-draft, body.sent .step-pills { display: none; }
 .toast:not(.show) { visibility: hidden; }
+.link-steps { margin-bottom: 1rem; padding: 0.8rem 1rem; background: var(--amber-bg); border: 1px solid var(--amber-border); border-radius: var(--radius-sm); color: var(--amber-text); }
+.link-steps ol { margin: 0.4rem 0 0; padding-left: 1.3rem; }
