@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Always verify something so a missing user takes as long as a wrong password.
         $hash = $u['pass_hash'] ?? password_hash('x', PASSWORD_DEFAULT);
         if (password_verify((string)($_POST['password'] ?? ''), $hash) && $u) {
-            $next = ($_SESSION['next'] ?? '') === 'sheet.php' ? 'sheet.php' : 'index.php';
+            $next = preg_match('/^(sheet\.php|intake\.php\?id=\d+)$/D', $_SESSION['next'] ?? '') ? $_SESSION['next'] : 'index.php';
             session_regenerate_id(true);
             $_SESSION = ['uid' => $u['id'], 'seen' => time(), 'pw' => hash('sha256', $u['pass_hash'])];
             q('DELETE FROM mb_login_fails WHERE username=? AND ip=?', [$name, client_ip()]);
@@ -37,4 +37,5 @@ page_top('เข้าสู่ระบบเจ้าหน้าที่', f
 <label>ชื่อผู้ใช้<input name="username" autocomplete="username" required autofocus></label>
 <label>รหัสผ่าน<input type="password" name="password" autocomplete="current-password" required></label>
 <button>เข้าสู่ระบบ</button></form>
+<script src="eye.js?v=1"></script>
 <?php page_end();

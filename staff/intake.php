@@ -2,9 +2,11 @@
 // One patient's intake form, opened by staff: the same page the patient fills in (../intake/index.html).
 require __DIR__ . '/inc/lib.php';
 require __DIR__ . '/inc/intake.php';
-$me = require_login();
-intake_tables();
 $id = (int)($_GET['id'] ?? 0);
+if ($_SERVER['REQUEST_METHOD'] === 'GET') $_SESSION['next'] = "intake.php?id=$id"; // the LINE message links here; login.php comes back
+$me = require_login();
+unset($_SESSION['next']);
+intake_tables();
 $r = intake_by_id($id);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

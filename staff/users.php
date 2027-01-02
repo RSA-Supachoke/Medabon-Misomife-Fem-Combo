@@ -46,4 +46,5 @@ if ($ok) echo '<p class="ok">' . h($ok) . '</p>'; ?>
 <div class="card scroll"><table><thead><tr><th>ผู้ใช้</th><th>สิทธิ์</th><th>สถานะ</th><th></th></tr></thead><tbody>
 <?php foreach (q('SELECT * FROM mb_users ORDER BY id') as $u): ?><tr><td><?= h($u['username']) ?></td><td><?= $u['role'] === 'admin' ? 'ผู้ดูแลระบบ' : 'เจ้าหน้าที่' ?></td><td><?= $u['active'] ? 'ใช้งาน' : 'ปิดอยู่' ?></td><td><?php if ($u['id'] != $me['id']): ?><form method="post"><?= csrf_field() ?><input type="hidden" name="do" value="toggle"><input type="hidden" name="id" value="<?= $u['id'] ?>"><button class="ghost"><?= $u['active'] ? 'ปิด' : 'เปิด' ?></button></form><?php endif ?></td></tr><?php endforeach ?>
 </tbody></table></div><?php endif;
+echo '<script src="eye.js?v=1"></script>';
 page_end();

@@ -101,6 +101,8 @@ const INTAKE_SELECT = 'SELECT i.*, (SELECT r.id FROM mb_records r WHERE r.id=i.r
 function intake_open(array $row): array { return $row + ['d' => unseal($row['data_enc'], $row['uid'])]; }
 // Checked by the doctor. Any later change to the answers bumps ver and needs a new check.
 function intake_reviewed(array $r): bool { return $r['status'] === 'submitted' && ($r['d']['review']['ver'] ?? 0) === (int)$r['ver']; }
+// Tell the staff group once per form, and again only when a form that was already checked changes.
+function intake_news(array $d): bool { return empty($d['told']) || ($d['review']['at'] ?? '') >= $d['told']; }
 function intake_slots(int $id): array { return array_map('intval', q('SELECT slot FROM mb_intake_files WHERE intake_id=?', [$id])->fetchAll(PDO::FETCH_COLUMN)); }
 function intake_by_id(int $id): ?array { $r = q(INTAKE_SELECT . ' AND i.id=?', [$id])->fetch(); return $r ? intake_open($r) : null; }
 function intake_for_record(int $record): ?array { $r = q(INTAKE_SELECT . ' AND i.record_id=? ORDER BY i.id DESC LIMIT 1', [$record])->fetch(); return $r ? intake_open($r) : null; }
@@ -179,6 +181,7 @@ function intake_action(array $r, string $do, ?array $staff): array {
         if ($missing && !$staff) throw new IntakeError('ยังกรอกไม่ครบในส่วนที่ ' . implode(', ', $missing));
         if (!$missing && $r['status'] === 'draft') {
             $d['sent'] = now();
+            if (!$staff && intake_news($d)) $d['told'] = now();
             $n = q("UPDATE mb_intakes SET status='submitted', data_enc=?, updated_at=?, ver=ver+1 WHERE id=? AND ver=?", [seal($d, $r['uid']), now(), $id, $r['ver']])->rowCount();
             if (!$n) throw new IntakeError('แบบฟอร์มนี้เพิ่งถูกแก้ไขจากอีกเครื่อง กรุณาเปิดใหม่', 409);
             $r = intake_by_id($id);
