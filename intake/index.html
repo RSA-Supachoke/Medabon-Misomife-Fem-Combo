@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แบบฟอร์มลงทะเบียนผู้รับบริการออนไลน์ — คลินิกหมอศุภโชค แก้งคร้อ</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+<!-- staff-slot -->
+
+  <!-- Sticky Top Navigation & Progress -->
+  <header class="top-nav no-print">
+    <div class="top-nav-inner">
+      <div class="nav-brand">
+        <span class="nav-lock" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="4" y="11" width="16" height="10" rx="2"/>
+            <path d="M8 11V7a4 4 0 018 0v4"/>
+          </svg>
+        </span>
+        <span id="nav-clinic-name">คลินิกหมอศุภโชค แก้งคร้อ จ.ชัยภูมิ</span>
+      </div>
+      <div class="nav-actions">
+        <span class="badge-conf">เอกสารความลับ (CONFIDENTIAL)</span>
+        <button type="button" id="btn-save-draft" class="btn-nav-reset btn-nav-save">บันทึกไว้กรอกต่อ</button>
+        <button type="button" id="btn-reset-form" class="btn-nav-reset">ล้างข้อมูล</button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </header>
+
+  <main class="container no-print">
+
+    <!-- Clinic Header Banner -->
+    <section class="clinic-banner" aria-label="ข้อมูลคลินิก">
+      <div class="clinic-banner-top">
+        <div>
+          <span class="clinic-kicker">เอกสารความลับทางการแพทย์ (CONFIDENTIAL)</span>
+          <h1 class="clinic-title" id="hdr-clinic-name">คลินิกหมอศุภโชค แก้งคร้อ จ.ชัยภูมิ</h1>
+          <p class="clinic-address" id="hdr-clinic-address">ที่อยู่: 446 ม.1 ต.ช่องสามหมอ อ.แก้งคร้อ จ.ชัยภูมิ · LINE: @166oouft</p>
+        </div>
+      </div>
+
+      <p class="form-heading">เวชระเบียนผู้ป่วยนอก (OPD CARD) บริการยุติการตั้งครรภ์ที่ปลอดภัยแบบองค์รวม</p>
+      <p class="form-law-note">ตาม พ.ร.บ. แก้ไขเพิ่มเติมประมวลกฎหมายอาญา (ฉบับที่ 28) พ.ศ. 2564 และข้อบังคับแพทยสภา</p>
+
+      <div class="clinic-meta-grid">
+        <div class="meta-box">
+          <label for="request_date">วันที่ขอรับบริการ</label>
+          <input type="text" id="request_date" name="request_date" readonly />
+        </div>
+        <div class="meta-box staff-only">
+          <label for="hn_cn">HN / CN (สำหรับเจ้าหน้าที่)</label>
+          <input type="text" id="hn_cn" name="hn_cn" placeholder="เจ้าหน้าที่บันทึก" />
+        </div>
+        <div class="meta-box staff-only">
+          <label for="service_code_9">รหัสหน่วยบริการ (9 หลัก)</label>
+          <input type="text" id="service_code_9" name="service_code_9" placeholder="สำหรับเจ้าหน้าที่" />
+        </div>
+        <div class="meta-box staff-only">
+          <label for="doh_drug_reg">เลขทะเบียนยา กรมอนามัย</label>
+          <input type="text" id="doh_drug_reg" name="doh_drug_reg" placeholder="☐/☐/☐☐/☐☐☐☐" />
+        </div>
+      </div>
+
+      <div class="privacy-callout">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <div>
+          <strong>ข้อมูลของท่านจะถูกเก็บรักษาเป็นความลับอย่างเคร่งครัด</strong> ตามหลักวิชาชีพเวชกรรมและกฎหมายคุ้มครองข้อมูลส่วนบุคคล (PDPA) กรุณากรอกข้อมูลตามความเป็นจริงเพื่อความปลอดภัยสูงสุดในการประเมินและจ่ายยาโดยแพทย์
+        </div>
+      </div>
+    </section>
+
+    <!-- Opening a saved form: its private link plus the ID number -->
+    <section id="unlock-panel" class="success-panel" hidden>
+      <h2>เปิดแบบฟอร์มที่บันทึกไว้</h2>
+      <p>กรอกเลขบัตรประชาชนที่ใช้ในแบบฟอร์ม เพื่อดูและแก้ไขข้อมูล</p>
+      <form id="unlock-form" class="unlock-form" novalidate>
+        <label class="field-label" for="unlock-id">เลขบัตรประชาชน / Passport</label>
+        <input class="input" id="unlock-id" inputmode="numeric" maxlength="20" autocomplete="off" />
+        <p class="unlock-error" id="unlock-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary" id="unlock-btn">เปิดแบบฟอร์ม</button>
+      </form>
+      <p><a href="./" id="unlock-new">กรอกแบบฟอร์มใหม่</a></p>
+    </section>
+
+    <!-- Quick Section Jump Pills -->
+    <nav class="step-pills" aria-label="หัวข้อแบบฟอร์ม">
+      <a class="step-pill active" href="#sec-1">1. ข้อมูลทั่วไป</a>
+      <a class="step-pill" href="#sec-2">2. การปรึกษาทางเลือก</a>
+      <a class="step-pill" href="#sec-3">3. ประวัติสุขภาพ/LMP</a>
+      <a class="step-pill" href="#sec-4">4. คัดกรองข้อห้ามใช้ยา</a>
+      <a class="step-pill" href="#sec-5">5. ตรวจร่างกาย/อัลตราซาวด์</a>
+      <a class="step-pill" href="#sec-6">6. แนบรูปหลักฐาน 4 รูป</a>
+      <a class="step-pill" href="#sec-7">7. คำแนะนำ &amp; ยินยอม</a>
+    </nav>
+
+    <!-- Success Screen (Shown after submit) -->
+    <section id="success-panel" class="success-panel" hidden aria-live="polite">
+      <div class="success-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <h2 id="success-title">ส่งข้อมูลลงทะเบียนเรียบร้อยแล้ว</h2>
+      <div class="ref-pill" id="success-ref">รหัสอ้างอิง: -</div>
+      <p id="success-message" class="success-text">คลินิกได้รับข้อมูลของท่านแล้ว หากต้องการแก้ไข ใช้ลิงก์ด้านล่างได้จนกว่าคลินิกจะเริ่มให้บริการ</p>
+      <div class="link-box">
+        <label class="field-label" for="success-link">ลิงก์สำหรับกลับมาแก้ไข</label>
+        <textarea class="input" id="success-link" data-edit-link rows="3" readonly></textarea>
+        <button type="button" class="btn btn-primary" data-copy-link>คัดลอกลิงก์</button>
+        <p class="hint">เก็บลิงก์นี้ไว้ในแชทไลน์ส่วนตัวของท่าน เปิดลิงก์แล้วใส่เลขบัตรประชาชนเพื่อแก้ไข อย่าส่งให้ผู้อื่น</p>
+      </div>
+      <div class="submit-actions">
+        <button type="button" id="btn-print-opd" class="btn btn-secondary">พิมพ์ / บันทึกเวชระเบียน OPD (A4 PDF)</button>
+        <button type="button" id="btn-back-edit" class="btn btn-secondary">แก้ไขแบบฟอร์ม</button>
+      </div>
+    </section>
+
+    <!-- Main Patient Intake Form -->
+    <form id="intake-form" novalidate>
+
+      <!-- =================================================================
+           ส่วนที่ 1: ข้อมูลทั่วไปผู้รับบริการและสิทธิการรักษา
+      ================================================================== -->
+      <section class="form-card" id="sec-1">
+        <div class="card-header">
+          <span class="sec-badge">1</span>
+          <div>
+            <h2>ส่วนที่ 1 ข้อมูลทั่วไปผู้รับบริการและสิทธิการรักษา</h2>
+            <p class="card-subtitle">เก็บเป็นความลับตามหลักวิชาชีพและกฎหมาย</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="title_prefix">คำนำหน้า <span class="req">*</span></label>
+              <select class="input" id="title_prefix" name="title_prefix" required>
+                <option value="">-- เลือกคำนำหน้า --</option>
+                <option value="นางสาว">นางสาว</option>
+                <option value="นาง">นาง</option>
+                <option value="ด.ญ.">ด.ญ.</option>
+              </select>
+              <span class="field-error">กรุณาเลือกคำนำหน้า</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="full_name">ชื่อ–นามสกุล <span class="req">*</span></label>
+              <input type="text" class="input" id="full_name" name="full_name" placeholder="ระบุชื่อและนามสกุลตามบัตรประชาชน" required />
+              <span class="field-error">กรุณาระบุชื่อ–นามสกุล</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label">วัน/เดือน/ปีเกิด (พ.ศ.) <span class="req">*</span></label>
+              <div class="thai-date-row">
+                <select class="input" id="dob_day" aria-label="วันเกิด" required>
+                  <option value="">วัน</option>
+                </select>
+                <select class="input" id="dob_month" aria-label="เดือนเกิด" required>
+                  <option value="">เดือน</option>
+                </select>
+                <select class="input" id="dob_year_be" aria-label="ปี พ.ศ. เกิด" required>
+                  <option value="">ปี พ.ศ.</option>
+                </select>
+              </div>
+              <input type="hidden" id="dob_iso" name="dob_iso" />
+              <span class="field-error" id="err-dob">กรุณาเลือกวัน/เดือน/ปีเกิดให้ครบถ้วน</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label">อายุ</label>
+              <div class="calc-box">
+                <span class="calc-value" id="age_display">— ปี</span>
+                <span class="calc-tag" id="age_status_tag">รอเลือกวันเกิด</span>
+              </div>
+              <input type="hidden" id="age_years" name="age_years" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="id_type">ประเภทเอกสารยืนยันตัวตน <span class="req">*</span></label>
+              <select class="input" id="id_type" name="id_type">
+                <option value="thai_id">บัตรประจำตัวประชาชนไทย (13 หลัก)</option>
+                <option value="passport">หนังสือเดินทาง (Passport / ต่างด้าว)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="id_number">เลขบัตรประจำตัวประชาชน / Passport <span class="req">*</span></label>
+              <input type="text" class="input" id="id_number" name="id_number" inputmode="numeric" maxlength="17" placeholder="กรอกเลข 13 หลัก" required />
+              <span class="hint" id="id_hint">ระบบช่วยตรวจสอบความถูกต้องของเลขบัตรประชาชน 13 หลักอัตโนมัติ</span>
+              <span class="field-error" id="err-id">กรุณาระบุเลขบัตรประชาชน 13 หลักให้ถูกต้อง</span>
+            </div>
+          </div>
+
+          <div class="field field-group-sep">
+            <label class="field-label">สถานภาพ <span class="req">*</span></label>
+            <div class="choice-grid" role="radiogroup" aria-label="สถานภาพ">
+              <label class="choice-chip"><input type="radio" name="marital_status" value="โสด" required />โสด</label>
+              <label class="choice-chip"><input type="radio" name="marital_status" value="คู่" />คู่</label>
+              <label class="choice-chip"><input type="radio" name="marital_status" value="หม้าย" />หม้าย</label>
+              <label class="choice-chip"><input type="radio" name="marital_status" value="หย่า" />หย่า</label>
+              <label class="choice-chip"><input type="radio" name="marital_status" value="ไม่ระบุ" />ไม่ระบุ</label>
+            </div>
+            <span class="field-error">กรุณาเลือกสถานภาพ</span>
+          </div>
+
+          <div class="field field-group-sep">
+            <label class="field-label">สิทธิการรักษา <span class="req">*</span></label>
+            <div class="choice-grid" role="radiogroup" aria-label="สิทธิการรักษา">
+              <label class="choice-chip"><input type="radio" name="health_right" value="บัตรทอง (UC)" required />บัตรทอง (UC)</label>
+              <label class="choice-chip"><input type="radio" name="health_right" value="ประกันสังคม" />ประกันสังคม</label>
+              <label class="choice-chip"><input type="radio" name="health_right" value="ข้าราชการ" />ข้าราชการ</label>
+              <label class="choice-chip"><input type="radio" name="health_right" value="ต่างด้าว" />ต่างด้าว</label>
+              <label class="choice-chip"><input type="radio" name="health_right" value="ชำระเอง" />ชำระเอง</label>
+              <label class="choice-chip"><input type="radio" name="health_right" value="อื่นๆ" />อื่นๆ</label>
+            </div>
+            <div class="sub-detail-box" id="box_health_right_other" hidden>
+              <input type="text" class="input" id="health_right_other" name="health_right_other" placeholder="ระบุสิทธิการรักษาอื่นๆ" />
+            </div>
+            <span class="field-error">กรุณาเลือกสิทธิการรักษา</span>
+          </div>
+
+          <div class="grid-2 field-group-sep">
+            <div class="field col-span-2">
+              <label class="field-label" for="shipping_address">ที่อยู่ปัจจุบัน (อำเภอ/จังหวัด) ที่ติดต่อได้ใช้ในการส่งยา <span class="req">*</span></label>
+              <textarea class="input" id="shipping_address" name="shipping_address" placeholder="บ้านเลขที่ หมู่ ซอย/ถนน ตำบล/แขวง อำเภอ/เขต จังหวัด รหัสไปรษณีย์" required></textarea>
+              <span class="field-error">กรุณาระบุที่อยู่สำหรับติดต่อและจัดส่งยา</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="phone">เบอร์โทรศัพท์ที่ติดต่อได้ <span class="req">*</span></label>
+              <input type="tel" class="input" id="phone" name="phone" inputmode="tel" maxlength="15" placeholder="เช่น 08x-xxx-xxxx" required />
+              <span class="field-error">กรุณาระบุเบอร์โทรศัพท์ที่ถูกต้อง</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="line_id">Line ID <span class="hint" style="display:inline; font-weight:400;">(ไม่บังคับ)</span></label>
+              <input type="text" class="input" id="line_id" name="line_id" placeholder="ระบุ Line ID หรือชื่อไลน์ (ถ้ามี)" />
+            </div>
+          </div>
+
+          <div class="field field-group-sep">
+            <label class="field-label">ความยินยอมการติดต่อกลับ <span class="req">*</span></label>
+            <div class="choice-grid">
+              <label class="choice-chip">
+                <input type="checkbox" id="callback_consent" name="callback_consent" value="โทร/Line ติดตามผลได้" checked required />
+                โทร / Line ติดตามผลได้
+              </label>
+            </div>
+            <span class="field-error">กรุณายืนยันช่องทางการติดตามผลเพื่อความปลอดภัยในการใช้ยา</span>
+          </div>
+
+          <!-- Guardian / Emergency Contact -->
+          <div class="field-group-sep" id="guardian-section">
+            <label class="field-label">
+              ผู้ปกครอง / ผู้ติดต่อฉุกเฉิน <span class="req">*</span>
+              <span class="hint" style="display:inline; font-weight:400;">(จำเป็นต้องระบุทุกรายเพื่อติดต่อกรณีฉุกเฉิน)</span>
+            </label>
+            <div class="alert-box alert-warn" id="under15-alert" hidden>
+              <div><strong>กรณีอายุต่ำกว่า 15 ปี:</strong> ตามข้อบังคับแพทยสภาและกฎหมาย จำเป็นต้องให้ผู้ปกครองลงนามยินยอมร่วมด้วยในส่วนที่ 7</div>
+            </div>
+            <div class="grid-3" style="margin-top:0.65rem;">
+              <div class="field">
+                <label class="field-label" for="guardian_name">ชื่อ–สกุล ผู้ปกครอง/ผู้ติดต่อฉุกเฉิน <span class="req">*</span></label>
+                <input type="text" class="input" id="guardian_name" name="guardian_name" placeholder="ระบุชื่อ–สกุล" required />
+                <span class="field-error">กรุณาระบุชื่อผู้ปกครองหรือผู้ติดต่อฉุกเฉิน</span>
+              </div>
+              <div class="field">
+                <label class="field-label" for="guardian_relation">ความสัมพันธ์ <span class="req">*</span></label>
+                <input type="text" class="input" id="guardian_relation" name="guardian_relation" placeholder="เช่น มารดา, บิดา, สามี, เพื่อนสนิท" required />
+                <span class="field-error">กรุณาระบุความสัมพันธ์</span>
+              </div>
+              <div class="field">
+                <label class="field-label" for="guardian_phone">เบอร์โทรฉุกเฉิน <span class="req">*</span></label>
+                <input type="tel" class="input" id="guardian_phone" name="guardian_phone" inputmode="tel" placeholder="เช่น 08x-xxx-xxxx" required />
+                <span class="field-error">กรุณาระบุเบอร์โทรผู้ปกครองหรือผู้ติดต่อฉุกเฉิน</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ส่วนที่ 2: การปรึกษาทางเลือกและการประเมินด้านจิตสังคม
+      ================================================================== -->
+      <section class="form-card" id="sec-2">
+        <div class="card-header">
+          <span class="sec-badge">2</span>
+          <div>
+            <h2>ส่วนที่ 2 การปรึกษาทางเลือกและการประเมินด้านจิตสังคม</h2>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <label class="field-label">ผลการปรึกษาทางเลือก / การตัดสินใจ <span class="req">*</span></label>
+            <div class="choice-grid" role="radiogroup" aria-label="ผลการปรึกษาทางเลือก">
+              <label class="choice-chip"><input type="radio" name="counseling_result" value="ยืนยันต้องการยุติการตั้งครรภ์" required />ยืนยันต้องการยุติการตั้งครรภ์</label>
+              <label class="choice-chip"><input type="radio" name="counseling_result" value="ตั้งครรภ์ต่อ" />ตั้งครรภ์ต่อ</label>
+            </div>
+            <div class="alert-box alert-info" id="continue-preg-alert" hidden>
+              <div>หากท่านเลือกตั้งครรภ์ต่อ หรือยังลังเลใจ คลินิกยินดีให้คำปรึกษาและประสานส่งต่อฝากครรภ์/สวัสดิการ หรือปรึกษาสายด่วนปรึกษาท้องไม่พร้อม <strong>โทร. 1663</strong> (ฟรี ทุกวัน 09.00–21.00 น.)</div>
+            </div>
+            <span class="field-error">กรุณาเลือกผลการปรึกษาทางเลือก</span>
+          </div>
+
+          <div class="field field-group-sep">
+            <label class="field-label">เหตุผล / บริบทความไม่พร้อม (เลือกได้มากกว่า 1 ข้อ) <span class="req">*</span></label>
+            <div class="choice-grid" id="reasons-group">
+              <label class="choice-chip"><input type="checkbox" name="unprepared_reasons" value="สุขภาพกาย" />สุขภาพกาย</label>
+              <label class="choice-chip"><input type="checkbox" name="unprepared_reasons" value="สุขภาพจิต" />สุขภาพจิต</label>
+              <label class="choice-chip"><input type="checkbox" name="unprepared_reasons" value="ทารกพิการ" />ทารกพิการ</label>
+              <label class="choice-chip"><input type="checkbox" name="unprepared_reasons" value="ความผิดเกี่ยวกับเพศ" />ความผิดเกี่ยวกับเพศ</label>
+              <label class="choice-chip"><input type="checkbox" name="unprepared_reasons" value="กำลังศึกษา" />กำลังศึกษา</label>
+              <label class="choice-chip"><input type="checkbox" name="unprepared_reasons" value="เศรษฐกิจ/ครอบครัว" />เศรษฐกิจ/ครอบครัว</label>
+              <label class="choice-chip"><input type="checkbox" name="unprepared_reasons" value="ต้องการยุติฯ" />ต้องการยุติฯ</label>
+              <label class="choice-chip"><input type="checkbox" name="unprepared_reasons" value="อื่นๆ" id="chk_reason_other" />อื่นๆ</label>
+            </div>
+            <div class="sub-detail-box" id="box_reason_other" hidden>
+              <input type="text" class="input" id="reason_other_text" name="reason_other_text" placeholder="ระบุเหตุผลเพิ่มเติม" />
+            </div>
+            <span class="field-error" id="err-reasons">กรุณาเลือกเหตุผลอย่างน้อย 1 ข้อ</span>
+          </div>
+
+          <div class="field field-group-sep">
+            <label class="field-label">ลักษณะการตั้งครรภ์ <span class="req">*</span></label>
+            <div class="choice-grid" role="radiogroup" aria-label="ลักษณะการตั้งครรภ์">
+              <label class="choice-chip"><input type="radio" name="pregnancy_context" value="ตั้งครรภ์กับแฟน/สามี" required />ตั้งครรภ์กับแฟน/สามี</label>
+              <label class="choice-chip"><input type="radio" name="pregnancy_context" value="ตั้งครรภ์กับบุคคลอื่น" />ตั้งครรภ์กับบุคคลอื่น</label>
+              <label class="choice-chip chip-danger"><input type="radio" name="pregnancy_context" value="ถูกกระทำความผิดเกี่ยวกับเพศ" />ถูกกระทำความผิดเกี่ยวกับเพศ</label>
+            </div>
+            <div class="sub-detail-box" id="box_sexual_offense" hidden>
+              <div style="font-weight:600; color:var(--danger-text); margin-bottom:0.45rem;">
+                กรณีตั้งครรภ์จากการถูกกระทำความผิดเกี่ยวกับเพศ (มาตรา 305(3)):
+              </div>
+              <label class="choice-chip" style="margin-bottom:0.55rem; width:100%;">
+                <input type="checkbox" id="confirm_sexual_offense" name="confirm_sexual_offense" value="ยืนยัน" />
+                ข้าพเจ้าขอยืนยันว่ามีครรภ์เนื่องจากมีการกระทำความผิดทางเพศจริง
+              </label>
+              <input type="text" class="input" id="sexual_offense_detail" name="sexual_offense_detail" placeholder="วันเวลาเกิดเหตุ/พฤติการณ์โดยย่อ (ข้อมูลเก็บเป็นความลับ — หากต้องการประสานศูนย์พึ่งได้/OSCC สามารถแจ้งได้)" />
+            </div>
+            <span class="field-error">กรุณาเลือกลักษณะการตั้งครรภ์</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ส่วนที่ 3: การซักประวัติสูติ–นรีเวช การคุมกำเนิด และประวัติสุขภาพ
+      ================================================================== -->
+      <section class="form-card" id="sec-3">
+        <div class="card-header">
+          <span class="sec-badge">3</span>
+          <div>
+            <h2>ส่วนที่ 3 การซักประวัติสูติ–นรีเวช การคุมกำเนิด และประวัติสุขภาพทางการแพทย์</h2>
+            <p class="card-subtitle">กรุณาระบุประวัติให้ครบถ้วนเพื่อให้แพทย์ประเมินความปลอดภัยในการใช้ยา</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="grid-4">
+            <div class="field">
+              <label class="field-label" for="gravida">ตั้งครรภ์ครั้งที่เท่าไร <span class="req">*</span></label>
+              <div class="inline-input-wrap">
+                <input type="number" class="input" id="gravida" name="gravida" min="1" max="20" placeholder="เช่น 1" required />
+                <span class="inline-unit">(นับครั้งนี้)</span>
+              </div>
+              <span class="field-error">กรุณาระบุจำนวนครั้ง</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="miscarriage_count">เคยแท้งเอง</label>
+              <div class="inline-input-wrap">
+                <input type="number" class="input" id="miscarriage_count" name="miscarriage_count" min="0" max="20" value="0" />
+                <span class="inline-unit">ครั้ง</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="prior_abortion_count">เคยยุติการตั้งครรภ์</label>
+              <div class="inline-input-wrap">
+                <input type="number" class="input" id="prior_abortion_count" name="prior_abortion_count" min="0" max="20" value="0" />
+                <span class="inline-unit">ครั้ง</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="last_child_age">ลูกคนสุดท้ายอายุ</label>
+              <div class="inline-input-wrap">
+                <input type="text" class="input" id="last_child_age" name="last_child_age" placeholder="ไม่มีบุตรให้เว้นว่าง" />
+                <span class="inline-unit">ปี</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2 field-group-sep">
+            <div class="field">
+              <label class="field-label">รอบประจำเดือน <span class="req">*</span></label>
+              <div class="choice-grid" role="radiogroup" aria-label="รอบประจำเดือน">
+                <label class="choice-chip"><input type="radio" name="menstrual_regularity" value="สม่ำเสมอ" required />สม่ำเสมอ</label>
+                <label class="choice-chip"><input type="radio" name="menstrual_regularity" value="ไม่สม่ำเสมอ" />ไม่สม่ำเสมอ</label>
+              </div>
+              <span class="field-error">กรุณาเลือกลักษณะรอบเดือน</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label">เคยพยายามยุติฯ ในครรภ์นี้หรือไม่ <span class="req">*</span></label>
+              <div class="choice-grid" role="radiogroup" aria-label="เคยพยายามยุติฯ ในครรภ์นี้">
+                <label class="choice-chip"><input type="radio" name="attempted_this_preg" value="ไม่มี" required />ไม่มี</label>
+                <label class="choice-chip chip-danger"><input type="radio" name="attempted_this_preg" value="มี" />มี</label>
+              </div>
+              <div class="sub-detail-box" id="box_attempted_detail" hidden>
+                <input type="text" class="input" id="attempted_detail" name="attempted_detail" placeholder="ระบุยาหรือวิธีที่เคยใช้ และวันที่ใช้" />
+              </div>
+              <span class="field-error">กรุณาเลือกคำตอบ</span>
+            </div>
+          </div>
+
+          <!-- LMP & Auto GA -->
+          <div class="grid-2 field-group-sep">
+            <div class="field">
+              <label class="field-label">วันแรกของประจำเดือนครั้งสุดท้าย (LMP) <span class="req">*</span></label>
+              <div class="thai-date-row">
+                <select class="input" id="lmp_day" aria-label="วัน LMP" required>
+                  <option value="">วัน</option>
+                </select>
+                <select class="input" id="lmp_month" aria-label="เดือน LMP" required>
+                  <option value="">เดือน</option>
+                </select>
+                <select class="input" id="lmp_year_be" aria-label="ปี พ.ศ. LMP" required>
+                  <option value="">ปี พ.ศ.</option>
+                </select>
+              </div>
+              <input type="hidden" id="lmp_iso" name="lmp_iso" />
+              <span class="field-error" id="err-lmp">กรุณาเลือกวันแรกของประจำเดือนครั้งสุดท้าย</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label">อายุครรภ์โดย LMP (คำนวณอัตโนมัติ)</label>
+              <div class="calc-box">
+                <span class="calc-value" id="ga_display">— สัปดาห์ — วัน</span>
+                <span class="calc-tag" id="ga_status_tag">รอเลือก LMP</span>
+              </div>
+              <input type="hidden" id="ga_weeks" name="ga_weeks" />
+              <input type="hidden" id="ga_days" name="ga_days" />
+              <span class="hint">คลินิกให้บริการยุติการตั้งครรภ์ด้วยยาได้ในอายุครรภ์ไม่เกิน 12 สัปดาห์</span>
+            </div>
+          </div>
+          <div class="alert-box alert-danger" id="ga-over12-alert" hidden>
+            <div><strong>แจ้งเตือนอายุครรภ์เกิน 12 สัปดาห์ (คำนวณจาก LMP):</strong> คลินิกสามารถให้บริการด้วยยาได้เฉพาะอายุครรภ์ไม่เกิน 12 สัปดาห์ แนะนำให้ตรวจอัลตราซาวด์ยืนยันอายุครรภ์ที่แน่นอน หากเกิน 12 สัปดาห์จริง แพทย์จะประสานส่งต่อโรงพยาบาลในเครือข่าย RSA ที่เหมาะสมต่อไป</div>
+          </div>
+
+          <!-- Contraception History -->
+          <div class="field field-group-sep">
+            <label class="field-label">ประวัติการคุมกำเนิด (เคยใช้ / กำลังใช้ — เลือกได้มากกว่า 1 ข้อ) <span class="req">*</span></label>
+            <div class="choice-grid" data-exclusive-group="contraception">
+              <label class="choice-chip"><input type="checkbox" name="contraception" value="ไม่เคย" data-exclusive="none" />ไม่เคย</label>
+              <label class="choice-chip"><input type="checkbox" name="contraception" value="ยาเม็ด" />ยาเม็ด</label>
+              <label class="choice-chip"><input type="checkbox" name="contraception" value="ยาฉีด" />ยาฉีด</label>
+              <label class="choice-chip"><input type="checkbox" name="contraception" value="ยาฝัง" />ยาฝัง</label>
+              <label class="choice-chip"><input type="checkbox" name="contraception" value="ห่วงอนามัย (IUD)" id="chk_iud" />ห่วงอนามัย (IUD)</label>
+              <label class="choice-chip"><input type="checkbox" name="contraception" value="ถุงยาง" />ถุงยาง</label>
+              <label class="choice-chip"><input type="checkbox" name="contraception" value="ทำหมัน" />ทำหมัน</label>
+              <label class="choice-chip"><input type="checkbox" name="contraception" value="อื่นๆ" id="chk_contra_other" />อื่นๆ</label>
+            </div>
+            <div class="sub-detail-box" id="box_contra_other" hidden>
+              <input type="text" class="input" id="contra_other_text" name="contra_other_text" placeholder="ระบุวิธีคุมกำเนิดอื่นๆ" />
+            </div>
+            <span class="field-error" id="err-contraception">กรุณาเลือกประวัติการคุมกำเนิดอย่างน้อย 1 ข้อ</span>
+          </div>
+
+          <!-- Surgery History -->
+          <div class="field field-group-sep">
+            <label class="field-label">ประวัติผ่าตัดทางนรีเวช / ช่องท้อง (เลือกได้มากกว่า 1 ข้อ) <span class="req">*</span></label>
+            <div class="choice-grid" data-exclusive-group="surgery">
+              <label class="choice-chip"><input type="checkbox" name="surgery_history" value="ไม่มี" data-exclusive="none" />ไม่มี</label>
+              <label class="choice-chip"><input type="checkbox" name="surgery_history" value="ผ่าคลอด" id="chk_cs" />ผ่าคลอด (C/S)</label>
+              <label class="choice-chip"><input type="checkbox" name="surgery_history" value="ผ่าตัดตัวมดลูก เช่น เนื้องอกมดลูก" />ผ่าตัดตัวมดลูก เช่น เนื้องอกมดลูก</label>
+              <label class="choice-chip chip-danger"><input type="checkbox" name="surgery_history" value="ท้องนอกมดลูก (Ectopic)" />ท้องนอกมดลูก (Ectopic)</label>
+              <label class="choice-chip"><input type="checkbox" name="surgery_history" value="อื่นๆ" id="chk_surgery_other" />อื่นๆ</label>
+            </div>
+            <div class="sub-detail-box" id="box_cs_count" hidden>
+              <div class="inline-input-wrap">
+                <label for="cs_count" style="font-size:0.86rem; font-weight:600;">ผ่าคลอดทั้งหมด:</label>
+                <input type="number" class="input" id="cs_count" name="cs_count" min="1" max="10" style="max-width:110px;" placeholder="จำนวน" />
+                <span class="inline-unit">ครั้ง</span>
+              </div>
+            </div>
+            <div class="sub-detail-box" id="box_surgery_other" hidden>
+              <input type="text" class="input" id="surgery_other_text" name="surgery_other_text" placeholder="ระบุประวัติผ่าตัดอื่นๆ" />
+            </div>
+            <span class="field-error" id="err-surgery">กรุณาเลือกประวัติผ่าตัดอย่างน้อย 1 ข้อ</span>
+          </div>
+
+          <!-- Medical Conditions -->
+          <div class="field field-group-sep">
+            <label class="field-label">โรคประจำตัว / ประวัติอดีต <span class="req">*</span></label>
+            <div class="choice-grid" role="radiogroup" aria-label="โรคประจำตัว / ประวัติอดีต">
+              <label class="choice-chip"><input type="radio" name="has_disease" value="ไม่มี" required />ไม่มี</label>
+              <label class="choice-chip"><input type="radio" name="has_disease" value="มี" />มี (ระบุ)</label>
+            </div>
+            <div class="sub-detail-box" id="box_disease_detail" hidden>
+              <input type="text" class="input" id="disease_detail" name="disease_detail" placeholder="ระบุโรคประจำตัวหรือประวัติการเจ็บป่วยในอดีต" />
+            </div>
+            <span class="field-error" id="err-diseases">กรุณาเลือกประวัติโรคประจำตัว</span>
+          </div>
+
+          <!-- Regular Meds & Drug Allergy -->
+          <div class="grid-2 field-group-sep">
+            <div class="field">
+              <label class="field-label">ยาที่ใช้ประจำ <span class="req">*</span></label>
+              <div class="choice-grid" role="radiogroup" aria-label="ยาที่ใช้ประจำ">
+                <label class="choice-chip"><input type="radio" name="regular_meds" value="ไม่มี" required />ไม่มี</label>
+                <label class="choice-chip"><input type="radio" name="regular_meds" value="มี" />มี</label>
+              </div>
+              <div class="sub-detail-box" id="box_regular_meds_detail" hidden>
+                <input type="text" class="input" id="regular_meds_detail" name="regular_meds_detail" placeholder="ระบุชื่อยา โดยเฉพาะ Aspirin / Warfarin / Steroid" />
+              </div>
+              <span class="field-error">กรุณาเลือกประวัติยาที่ใช้ประจำ</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label">ประวัติแพ้ยา <span class="req">*</span></label>
+              <div class="choice-grid" role="radiogroup" aria-label="ประวัติแพ้ยา">
+                <label class="choice-chip"><input type="radio" name="drug_allergy" value="ไม่แพ้" required />ไม่แพ้</label>
+                <label class="choice-chip chip-danger"><input type="radio" name="drug_allergy" value="แพ้" />แพ้ยา</label>
+              </div>
+              <div class="sub-detail-box" id="box_drug_allergy_detail" hidden>
+                <input type="text" class="input" id="drug_allergy_detail" name="drug_allergy_detail" placeholder="ระบุชื่อยาที่แพ้และอาการแพ้ (เช่น ผื่น บวม หายใจติดขัด)" />
+              </div>
+              <span class="field-error">กรุณาเลือกประวัติแพ้ยา</span>
+            </div>
+          </div>
+
+          <!-- Anemia/Transfusion & Heart/Lung History -->
+          <div class="grid-2 field-group-sep">
+            <div class="field">
+              <label class="field-label">ประวัติเคยซีดหรือเคยได้รับเลือด <span class="req">*</span></label>
+              <div class="choice-grid" role="radiogroup" aria-label="ประวัติเคยซีดหรือเคยได้รับเลือด">
+                <label class="choice-chip"><input type="radio" name="anemia_transfusion" value="ไม่เคย" required />ไม่เคย</label>
+                <label class="choice-chip chip-danger"><input type="radio" name="anemia_transfusion" value="เคย" />เคย</label>
+              </div>
+              <span class="field-error">กรุณาเลือกคำตอบ</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label">เคยเป็นโรคหัวใจหรือโรคปอด <span class="req">*</span></label>
+              <div class="choice-grid" role="radiogroup" aria-label="เคยเป็นโรคหัวใจหรือโรคปอด">
+                <label class="choice-chip"><input type="radio" name="heart_lung_history" value="ไม่เคย" required />ไม่เคย</label>
+                <label class="choice-chip chip-danger"><input type="radio" name="heart_lung_history" value="เคย" />เคย</label>
+              </div>
+              <span class="field-error">กรุณาเลือกคำตอบ</span>
+            </div>
+          </div>
+
+          <!-- Health Behaviors -->
+          <div class="field field-group-sep">
+            <label class="field-label">พฤติกรรมสุขภาพ / อื่นๆ (เคยใช้หรือกำลังใช้) <span class="req">*</span></label>
+            <div class="choice-grid" data-exclusive-group="behaviors">
+              <label class="choice-chip"><input type="checkbox" name="health_behaviors" value="ไม่เคย" data-exclusive="none" />ไม่เคย</label>
+              <label class="choice-chip"><input type="checkbox" name="health_behaviors" value="สูบบุหรี่" id="chk_smoke" />สูบบุหรี่</label>
+              <label class="choice-chip"><input type="checkbox" name="health_behaviors" value="ดื่มแอลกอฮอล์" />ดื่มแอลกอฮอล์</label>
+              <label class="choice-chip"><input type="checkbox" name="health_behaviors" value="สารเสพติด" />สารเสพติด</label>
+            </div>
+            <div class="sub-detail-box" id="box_smoke_qty" hidden>
+              <div class="inline-input-wrap">
+                <label for="smoke_per_day" style="font-size:0.86rem; font-weight:600;">ปริมาณสูบบุหรี่:</label>
+                <input type="number" class="input" id="smoke_per_day" name="smoke_per_day" min="1" max="100" style="max-width:110px;" placeholder="จำนวน" />
+                <span class="inline-unit">มวน / วัน</span>
+              </div>
+            </div>
+            <span class="field-error" id="err-behaviors">กรุณาเลือกพฤติกรรมสุขภาพอย่างน้อย 1 ข้อ</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ส่วนที่ 4: การคัดกรองข้อห้ามใช้และข้อควรระวังในการใช้ยายุติการตั้งครรภ์
+      ================================================================== -->
+      <section class="form-card card-warn" id="sec-4">
+        <div class="card-header">
+          <span class="sec-badge">4</span>
+          <div>
+            <h2>ส่วนที่ 4 การคัดกรองข้อห้ามใช้และข้อควรระวังในการใช้ยายุติการตั้งครรภ์ (Medical Abortion Screening)</h2>
+            <p class="card-subtitle">กรุณาตอบทุกข้อตามความเป็นจริงเพื่อความปลอดภัยสูงสุดในการประเมินของแพทย์</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="font-size:0.86rem; font-weight:700; color:var(--danger); margin-bottom:0.5rem;">
+            กลุ่มที่ 1: ข้อห้ามใช้ยายุติการตั้งครรภ์ (Contraindications)
+          </div>
+          <div class="screen-list">
+            <div class="screen-item is-contra">
+              <div class="screen-q">
+                <strong>1. มีภาวะไตวายเรื้อรังรุนแรง</strong>
+              </div>
+              <div class="yn-group">
+                <label class="yn-btn yn-no"><input type="radio" name="scr_ckd" value="ไม่มี" required />ไม่มี</label>
+                <label class="yn-btn yn-yes"><input type="radio" name="scr_ckd" value="มี" />มี</label>
+              </div>
+            </div>
+
+            <div class="screen-item is-contra">
+              <div class="screen-q">
+                <strong>2. แพทย์เคยวินิจฉัยหรือสงสัยว่าครรภ์นี้เป็น "ท้องนอกมดลูก (Ectopic pregnancy)"</strong>
+                <small>หรือมีอาการปวดท้องน้อยข้างใดข้างหนึ่งรุนแรงผิดปกติร่วมกับหน้ามืด</small>
+              </div>
+              <div class="yn-group">
+                <label class="yn-btn yn-no"><input type="radio" name="scr_ectopic" value="ไม่มี" required />ไม่มี</label>
+                <label class="yn-btn yn-yes"><input type="radio" name="scr_ectopic" value="มี" />มี</label>
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size:0.86rem; font-weight:700; color:var(--amber-text); margin:1rem 0 0.5rem;">
+            กลุ่มที่ 2: ข้อควรระวังที่แพทย์ต้องประเมินเป็นพิเศษ (Precautions)
+          </div>
+          <div class="screen-list">
+            <div class="screen-item is-precaution">
+              <div class="screen-q">
+                <strong>3. กำลังใส่ห่วงอนามัย (IUD) อยู่ในมดลูกขณะนี้</strong>
+                <small>จำเป็นต้องถอดห่วงอนามัยออกก่อนจึงจะสามารถใช้ยายุติการตั้งครรภ์ได้</small>
+              </div>
+              <div class="yn-group">
+                <label class="yn-btn yn-no"><input type="radio" name="scr_iud_in_situ" value="ไม่มี" required />ไม่มี</label>
+                <label class="yn-btn yn-yes"><input type="radio" name="scr_iud_in_situ" value="มี" />มี</label>
+              </div>
+            </div>
+
+            <div class="screen-item is-precaution">
+              <div class="screen-q">
+                <strong>4. ใช้ยาสเตียรอยด์ (Corticosteroid) เป็นประจำระยะยาว หรือโรคหอบหืดที่ควบคุมอาการไม่ได้</strong>
+              </div>
+              <div class="yn-group">
+                <label class="yn-btn yn-no"><input type="radio" name="scr_steroid_asthma" value="ไม่มี" required />ไม่มี</label>
+                <label class="yn-btn yn-yes"><input type="radio" name="scr_steroid_asthma" value="มี" />มี</label>
+              </div>
+            </div>
+
+            <div class="screen-item is-precaution">
+              <div class="screen-q">
+                <strong>5. มีภาวะเลือดออกผิดปกติ โรคเลือดหยุดยาก กำลังกินยาละลายลิ่มเลือด (Aspirin/Warfarin) หรือโลหิตจางรุนแรง</strong>
+              </div>
+              <div class="yn-group">
+                <label class="yn-btn yn-no"><input type="radio" name="scr_bleeding_anemia" value="ไม่มี" required />ไม่มี</label>
+                <label class="yn-btn yn-yes"><input type="radio" name="scr_bleeding_anemia" value="มี" />มี</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert-box alert-danger" id="screening-contra-alert" hidden>
+            <div><strong>พบรายการข้อห้ามใช้ยา:</strong> แพทย์จำเป็นต้องประเมินอาการอย่างละเอียดเพิ่มเติม และอาจแนะนำวิธีที่ปลอดภัยกว่า (เช่น การดูดสุญญากาศ MVA หรือการส่งต่อโรงพยาบาล)</div>
+          </div>
+          <div class="alert-box alert-warn" id="screening-precaution-alert" hidden>
+            <div><strong>พบรายการข้อควรระวัง:</strong> กรุณาแจ้งรายละเอียดเพิ่มเติมแก่แพทย์ก่อนเริ่มใช้ยา เพื่อวางแผนการดูแลอย่างปลอดภัย</div>
+          </div>
+          <span class="field-error" id="err-screening">กรุณาตอบคำถามคัดกรองความปลอดภัยให้ครบทั้ง 5 ข้อ</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ส่วนที่ 5: การตรวจร่างกาย การประเมินอายุครรภ์ และอัลตราซาวด์
+      ================================================================== -->
+      <section class="form-card" id="sec-5">
+        <div class="card-header">
+          <span class="sec-badge">5</span>
+          <div>
+            <h2>ส่วนที่ 5 การตรวจร่างกาย การประเมินอายุครรภ์ และผลอัลตราซาวด์</h2>
+            <p class="card-subtitle">กรอกน้ำหนัก ส่วนสูง และอายุครรภ์จากผลอัลตราซาวด์ (สัญญาณชีพอื่นๆ กรอกได้หากมีเครื่องวัด)</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="grid-3">
+            <div class="field">
+              <label class="field-label" for="weight_kg">น้ำหนัก <span class="req">*</span></label>
+              <div class="inline-input-wrap">
+                <input type="number" step="0.1" min="25" max="200" class="input" id="weight_kg" name="weight_kg" placeholder="เช่น 52" required />
+                <span class="inline-unit">กก.</span>
+              </div>
+              <span class="field-error">กรุณาระบุน้ำหนัก</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="height_cm">ส่วนสูง <span class="req">*</span></label>
+              <div class="inline-input-wrap">
+                <input type="number" step="0.1" min="100" max="220" class="input" id="height_cm" name="height_cm" placeholder="เช่น 160" required />
+                <span class="inline-unit">ซม.</span>
+              </div>
+              <span class="field-error">กรุณาระบุส่วนสูง</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label">BMI (คำนวณอัตโนมัติ)</label>
+              <div class="calc-box">
+                <span class="calc-value" id="bmi_display">—</span>
+                <span class="calc-tag" id="bmi_status_tag">รอกรอกน้ำหนัก/ส่วนสูง</span>
+              </div>
+              <input type="hidden" id="bmi_value" name="bmi_value" />
+            </div>
+          </div>
+
+          <div class="field-group-sep">
+            <label class="field-label" style="margin-bottom:0.55rem;">
+              Vital Signs (สัญญาณชีพ)
+              <span class="hint" style="display:inline; font-weight:400;">(หากไม่มีเครื่องวัดที่บ้าน สามารถเว้นว่างได้)</span>
+            </label>
+            <div class="grid-4">
+              <div class="field">
+                <label class="field-label" for="vs_temp" style="font-size:0.82rem;">อุณหภูมิ (T)</label>
+                <div class="inline-input-wrap">
+                  <input type="number" step="0.1" class="input" id="vs_temp" name="vs_temp" placeholder="36.5" />
+                  <span class="inline-unit">°C</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="vs_pulse" style="font-size:0.82rem;">ชีพจร (P)</label>
+                <div class="inline-input-wrap">
+                  <input type="number" class="input" id="vs_pulse" name="vs_pulse" placeholder="80" />
+                  <span class="inline-unit">/min</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="vs_resp" style="font-size:0.82rem;">การหายใจ (R)</label>
+                <div class="inline-input-wrap">
+                  <input type="number" class="input" id="vs_resp" name="vs_resp" placeholder="18" />
+                  <span class="inline-unit">/min</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="vs_bp" style="font-size:0.82rem;">ความดันโลหิต (BP)</label>
+                <div class="inline-input-wrap">
+                  <input type="text" class="input" id="vs_bp" name="vs_bp" placeholder="120/80" />
+                  <span class="inline-unit">mmHg</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group-sep">
+            <div class="field" id="box_us_ga">
+              <label class="field-label" for="us_ga_weeks">ผลอัลตราซาวด์ (Ultrasound): ตั้งครรภ์ในมดลูก <span class="req">*</span></label>
+              <input type="hidden" id="us_status" name="us_status" value="ตรวจแล้ว - ตั้งครรภ์ในมดลูก" />
+              <div class="inline-input-wrap" style="max-width:420px;">
+                <input type="number" step="1" min="3" max="40" class="input" id="us_ga_weeks" name="us_ga_weeks" placeholder="กี่สัปดาห์" required />
+                <span class="inline-unit">สัปดาห์</span>
+                <input type="number" step="1" min="0" max="6" class="input" id="us_ga_days" name="us_ga_days" placeholder="วัน (ถ้ามี)" />
+                <span class="inline-unit">วัน</span>
+              </div>
+              <span class="field-error">กรุณาระบุอายุครรภ์จากการตรวจอัลตราซาวด์ (สัปดาห์)</span>
+            </div>
+            <div class="alert-box alert-danger" id="us-over12-alert" hidden>
+              <div><strong>อายุครรภ์จากอัลตราซาวด์เกิน 12 สัปดาห์:</strong> เกินเกณฑ์การใช้ยาที่คลินิก แพทย์จะตรวจสอบข้อมูลและให้คำแนะนำการส่งต่อโรงพยาบาลที่เหมาะสมครับ</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ส่วนที่ 6: แนบหลักฐานเป็นรูปภาพ 4 รูป
+      ================================================================== -->
+      <section class="form-card" id="sec-6">
+        <div class="card-header">
+          <span class="sec-badge">6</span>
+          <div>
+            <h2>ส่วนที่ 6 แนบหลักฐานยืนยันตัวตนและผลการตรวจ (4 รูปภาพ)</h2>
+            <p class="card-subtitle">ระบบจะปรับขนาดภาพอัตโนมัติเพื่อความรวดเร็วในการส่งและรักษาความคมชัด เอกสารทุกภาพเก็บเป็นความลับทางการแพทย์</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="photo-grid">
+
+            <!-- Photo 1 -->
+            <div class="photo-card" id="photo-card-1">
+              <div>
+                <div class="photo-head">
+                  <span class="photo-num">1</span>
+                  <div>
+                    <div class="photo-title">รูปบัตรประจำตัวประชาชน <span class="req">*</span></div>
+                    <div class="photo-desc">ถ่ายให้เห็นชื่อ–นามสกุล เลข 13 หลัก และรูปใบหน้าชัดเจน ไม่เบลอ</div>
+                  </div>
+                </div>
+                <div class="photo-example-bar" role="button" tabindex="0" data-example-img="assets/example-1-id-card.jpg" data-example-title="ตัวอย่างรูปที่ 1: รูปบัตรประจำตัวประชาชน" data-example-tip="วางบัตรประชาชนบนพื้นเรียบ แสงสว่างเพียงพอ ไม่มีแสงสะท้อน เห็นครบทั้ง 4 มุม และอ่านชื่อ–เลข 13 หลักได้ชัดเจน">
+                  <img src="assets/example-1-id-card.jpg" alt="ตัวอย่างรูปบัตรประชาชน" class="photo-example-thumb" />
+                  <div class="photo-example-meta">
+                    <span class="photo-example-badge">ดูตัวอย่างรูปที่ถูกต้อง</span>
+                    <div class="photo-example-caption">แตะเพื่อขยายดูตัวอย่างการถ่ายบัตรประชาชน</div>
+                  </div>
+                </div>
+                <label class="photo-dropzone">
+                  <div class="photo-placeholder">
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="3" y="5" width="18" height="14" rx="2"/>
+                      <circle cx="9" cy="11" r="2"/>
+                      <path d="M14 10h4M14 14h3"/>
+                    </svg>
+                    <span><strong>แตะเพื่อถ่ายรูปหรือเลือกภาพ</strong></span>
+                  </div>
+                  <img class="photo-preview-img" id="preview-photo-1" alt="ตัวอย่างรูปบัตรประชาชน" />
+                  <input type="file" class="photo-file-input" id="file-photo-1" accept="image/*" />
+                </label>
+              </div>
+              <div class="photo-footer">
+                <span class="photo-status" id="status-photo-1">ยังไม่ได้แนบไฟล์</span>
+                <button type="button" class="photo-remove-btn" data-remove-photo="1">ลบรูป</button>
+              </div>
+              <span class="field-error">กรุณาแนบรูปบัตรประชาชน</span>
+            </div>
+
+            <!-- Photo 2 -->
+            <div class="photo-card" id="photo-card-2">
+              <div>
+                <div class="photo-head">
+                  <span class="photo-num">2</span>
+                  <div>
+                    <div class="photo-title">รูปหน้าตรงผู้รับบริการถือบัตรประชาชนไว้กลางหน้าอก <span class="req">*</span></div>
+                    <div class="photo-desc">ถ่ายหน้าตรงแสงสว่างเพียงพอ เห็นใบหน้าและบัตรประชาชนชัดเจน</div>
+                  </div>
+                </div>
+                <div class="photo-example-bar" role="button" tabindex="0" data-example-img="assets/example-2-selfie-id.jpg" data-example-title="ตัวอย่างรูปที่ 2: รูปหน้าตรงถือบัตรประชาชนไว้กลางหน้าอก" data-example-tip="มองตรงที่กล้อง ถือบัตรประชาชนแนวนอนไว้กลางหน้าอก จับเฉพาะขอบบัตรไม่ให้มือบังข้อมูลบนบัตร เห็นใบหน้าและบัตรชัดเจนพร้อมกัน">
+                  <img src="assets/example-2-selfie-id.jpg" alt="ตัวอย่างรูปหน้าตรงถือบัตรประชาชน" class="photo-example-thumb" />
+                  <div class="photo-example-meta">
+                    <span class="photo-example-badge">ดูตัวอย่างรูปที่ถูกต้อง</span>
+                    <div class="photo-example-caption">แตะเพื่อขยายดูตัวอย่างการถือบัตรกลางหน้าอก</div>
+                  </div>
+                </div>
+                <label class="photo-dropzone">
+                  <div class="photo-placeholder">
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <circle cx="12" cy="8" r="3.5"/>
+                      <path d="M5 20a7 7 0 0114 0"/>
+                      <rect x="8.5" y="13.5" width="7" height="4.5" rx="1"/>
+                    </svg>
+                    <span><strong>แตะเพื่อถ่ายรูปหรือเลือกภาพ</strong></span>
+                  </div>
+                  <img class="photo-preview-img" id="preview-photo-2" alt="ตัวอย่างรูปถือบัตรประชาชน" />
+                  <input type="file" class="photo-file-input" id="file-photo-2" accept="image/*" />
+                </label>
+              </div>
+              <div class="photo-footer">
+                <span class="photo-status" id="status-photo-2">ยังไม่ได้แนบไฟล์</span>
+                <button type="button" class="photo-remove-btn" data-remove-photo="2">ลบรูป</button>
+              </div>
+              <span class="field-error">กรุณาแนบรูปหน้าตรงถือบัตรประชาชน</span>
+            </div>
+
+            <!-- Photo 3 -->
+            <div class="photo-card" id="photo-card-3">
+              <div>
+                <div class="photo-head">
+                  <span class="photo-num">3</span>
+                  <div>
+                    <div class="photo-title">รูปอัลตราซาวด์คู่บัตรประชาชน หรือใบรับรองแพทย์ว่าตั้งครรภ์ <span class="req">*</span></div>
+                    <div class="photo-desc">ใบอัลตราซาวด์วางคู่บัตรประชาชน หรือใบรับรองแพทย์ที่มีชื่อผู้รับบริการ</div>
+                  </div>
+                </div>
+                <div class="photo-example-bar" role="button" tabindex="0" data-example-img="assets/example-3-ultrasound-id.jpg?v=2" data-example-title="ตัวอย่างรูปที่ 3: รูปอัลตราซาวด์คู่บัตรประชาชน หรือใบรับรองแพทย์" data-example-tip="วางใบผลอัลตราซาวด์หรือใบรับรองแพทย์คู่กับบัตรประชาชนบนพื้นเรียบ ไม่ซ้อนทับกัน ถ่ายมุมตรงให้เห็นภาพอัลตราซาวด์/ชื่อผู้รับบริการและบัตรชัดเจน">
+                  <img src="assets/example-3-ultrasound-id.jpg?v=2" alt="ตัวอย่างรูปอัลตราซาวด์คู่บัตรประชาชน" class="photo-example-thumb" />
+                  <div class="photo-example-meta">
+                    <span class="photo-example-badge">ดูตัวอย่างรูปที่ถูกต้อง</span>
+                    <div class="photo-example-caption">แตะเพื่อขยายดูตัวอย่างการวางคู่บัตรประชาชน</div>
+                  </div>
+                </div>
+                <label class="photo-dropzone">
+                  <div class="photo-placeholder">
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                      <polyline points="14 2 14 8 20 8"/>
+                      <circle cx="12" cy="14" r="3"/>
+                    </svg>
+                    <span><strong>แตะเพื่อถ่ายรูปหรือเลือกภาพ</strong></span>
+                  </div>
+                  <img class="photo-preview-img" id="preview-photo-3" alt="ตัวอย่างรูปอัลตราซาวด์หรือใบรับรองแพทย์" />
+                  <input type="file" class="photo-file-input" id="file-photo-3" accept="image/*" />
+                </label>
+              </div>
+              <div class="photo-footer">
+                <span class="photo-status" id="status-photo-3">ยังไม่ได้แนบไฟล์</span>
+                <button type="button" class="photo-remove-btn" data-remove-photo="3">ลบรูป</button>
+              </div>
+              <span class="field-error">กรุณาแนบรูปอัลตราซาวด์คู่บัตรประชาชน หรือใบรับรองแพทย์</span>
+            </div>
+
+            <!-- Photo 4 -->
+            <div class="photo-card" id="photo-card-4">
+              <div>
+                <div class="photo-head">
+                  <span class="photo-num">4</span>
+                  <div>
+                    <div class="photo-title">ภาพอื่นๆ (ไม่บังคับ)</div>
+                    <div class="photo-desc">เช่น ผลตรวจครรภ์ ซองยาประจำ ผลเลือด หรือเอกสารเพิ่มเติมอื่นๆ</div>
+                  </div>
+                </div>
+                <label class="photo-dropzone">
+                  <div class="photo-placeholder">
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="3" y="3" width="18" height="18" rx="2"/>
+                      <circle cx="8.5" cy="8.5" r="1.5"/>
+                      <polyline points="21 15 16 10 5 21"/>
+                    </svg>
+                    <span><strong>แตะเพื่อเพิ่มภาพเพิ่มเติม</strong></span>
+                  </div>
+                  <img class="photo-preview-img" id="preview-photo-4" alt="ตัวอย่างภาพอื่นๆ" />
+                  <input type="file" class="photo-file-input" id="file-photo-4" accept="image/*" />
+                </label>
+              </div>
+              <div class="photo-footer">
+                <span class="photo-status" id="status-photo-4">ไม่บังคับแนบ</span>
+                <button type="button" class="photo-remove-btn" data-remove-photo="4">ลบรูป</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ส่วนที่ 7: ข้อมูลก่อนยินยอม และใบยินยอมรับบริการ (Informed Consent)
+      ================================================================== -->
+      <section class="form-card" id="sec-7">
+        <div class="card-header">
+          <span class="sec-badge">7</span>
+          <div>
+            <h2>ส่วนที่ 7 ข้อมูลก่อนยินยอม (Pre-abortion Counseling) และใบยินยอมรับการยุติการตั้งครรภ์</h2>
+            <p class="card-subtitle">กรุณาอ่านรายละเอียดทั้งหมดอย่างรอบคอบก่อนลงนามยินยอม</p>
+          </div>
+        </div>
+        <div class="card-body">
+
+          <div class="counseling-box">
+            <h3>1. ขอบเขตบริการและขั้นตอนการใช้ยา</h3>
+            <ul>
+              <li>คลินิกให้บริการยุติการตั้งครรภ์ในอายุครรภ์ <strong>ไม่เกิน 12 สัปดาห์</strong> ด้วยยา 2 ชนิดร่วมกัน ได้แก่
+                <strong>ชนิดที่ 1: ไมฟีพริสโตน (Mifepristone)</strong> รับประทานเพื่อยับยั้งฮอร์โมนตั้งครรภ์และเตรียมปากมดลูก <em>(เมื่อรับประทานแล้วหากเปลี่ยนใจอาจไม่สามารถหยุดผลของยาได้)</em> และ
+                <strong>ชนิดที่ 2: ไมโซพรอสตอล (Misoprostol)</strong> ใช้ห่างจากยาชนิดที่ 1 ประมาณ 24–48 ชั่วโมง ตามวิธีและเวลาที่แพทย์แจ้ง เพื่อให้มดลูกบีบตัวขับเนื้อเยื่อการตั้งครรภ์ออก <em>(อายุครรภ์ 9–12 สัปดาห์ อาจต้องใช้ยาชนิดที่ 2 ซ้ำตามคำแนะนำแพทย์)</em>
+              </li>
+              <li>กรณีมีข้อห้ามใช้ยา อายุครรภ์เกิน 12 สัปดาห์ หรือประสงค์ใช้วิธีดูดสุญญากาศ (MVA) แพทย์จะแนะนำและประสานส่งต่อสถานพยาบาลที่เหมาะสม</li>
+            </ul>
+
+            <h3>2. ประสิทธิภาพและอาการที่คาดว่าจะเกิดขึ้น</h3>
+            <ul>
+              <li><strong>ประสิทธิภาพ:</strong> ประมาณ <strong>95–98%</strong> ในอายุครรภ์ไม่เกิน 9 สัปดาห์ และประมาณ <strong>95%</strong> ในอายุครรภ์ 9–12 สัปดาห์</li>
+              <li><strong>อาการปกติจากฤทธิ์ยา:</strong> ปวดบีบมดลูกและเลือดออกทางช่องคลอดร่วมกับลิ่มเลือด/ชิ้นเนื้อ (สามารถใช้ยาแก้ปวดกลุ่ม Ibuprofen หากไม่แพ้ยาตามคำแนะนำแพทย์)</li>
+              <li><strong>อาการข้างเคียงชั่วคราวจากยาชนิดที่ 2:</strong> ไข้ต่ำๆ หนาวสั่น คลื่นไส้ อาเจียน ถ่ายเหลว วิงเวียนศีรษะ มักหายได้เองภายใน 24 ชั่วโมง</li>
+            </ul>
+
+            <h3>3. ความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้น</h3>
+            <ol>
+              <li><strong>ตกเลือดรุนแรงจนต้องได้รับเลือด:</strong> พบได้น้อยมาก (ประมาณ 1 ใน 1,000 ราย)</li>
+              <li><strong>แท้งไม่ครบ (มีเนื้อเยื่อค้าง):</strong> พบได้ประมาณ 2–5% อาจต้องได้รับยาเพิ่มเติม หรือทำหัตถการดูดสุญญากาศ (MVA) เพื่อนำเนื้อเยื่อที่ค้างอยู่ออกตามดุลยพินิจแพทย์</li>
+              <li><strong>ไม่แท้ง / ยังคงตั้งครรภ์ต่อ:</strong> พบได้น้อย (ประมาณ 1–2%) ยาที่ใช้มีความเสี่ยงต่อความพิการแต่กำเนิดของทารกหากตั้งครรภ์ต่อ จึงต้องตรวจติดตามผลและประเมินร่วมกับแพทย์</li>
+              <li><strong>การติดเชื้อในโพรงมดลูก/อุ้งเชิงกราน:</strong> พบได้น้อยมาก (&lt; 1%) รักษาได้ด้วยยาปฏิชีวนะ</li>
+              <li><strong>ภาวะท้องนอกมดลูก:</strong> ยายุติการตั้งครรภ์ไม่สามารถรักษาภาวะท้องนอกมดลูกได้</li>
+            </ol>
+
+            <div class="danger-signs-card">
+              <strong>4. การเตรียมตัวและสัญญาณอันตรายที่ต้องรีบไปโรงพยาบาลทันที:</strong>
+              <ul>
+                <li>ขณะใช้ยาควรอยู่ในสถานที่ปลอดภัย มีห้องน้ำสะดวก และ<strong>ควรมีผู้ใกล้ชิดที่ไว้ใจได้ทราบว่าท่านใช้ยา</strong> เพื่อช่วยดูแลและพาส่งโรงพยาบาลได้ทันทีหากฉุกเฉิน</li>
+                <li><strong>ไปโรงพยาบาลทันทีหากพบ:</strong> (1) เลือดออกชุ่มผ้าอนามัยขนาดใหญ่ <strong>2 แผ่นขึ้นไป/ชั่วโมง ติดต่อกันนาน 2 ชั่วโมง</strong> หรือหน้ามืดใจสั่นจะเป็นลม (2) ไข้สูง (&gt; 38 °C) <strong>เกิน 24 ชั่วโมงหลังใช้ยาชนิดที่ 2</strong> หรือตกขาวกลิ่นเหม็น (3) ปวดท้องน้อยรุนแรงไม่ทุเลาหรือปวดรุนแรงข้างเดียว</li>
+              </ul>
+            </div>
+
+            <h3>5. การดูแลตนเอง การตรวจติดตามผล และการคุมกำเนิด</h3>
+            <ul>
+              <li>งดมีเพศสัมพันธ์ งดใช้ผ้าอนามัยแบบสอด งดสวนล้างช่องคลอด และงดแช่น้ำ 1–2 สัปดาห์ หรือจนกว่าเลือดจะหยุด</li>
+              <li><strong>ถ้ามีชิ้นเนื้อหลุดออกมาหลังใช้ยาชนิดที่ 2 ให้ถ่ายรูปให้แพทย์ดูและส่งให้แพทย์ประเมินทางไลน์</strong></li>
+              <li>ติดตามผลตามนัดอย่างเคร่งครัด และ<strong>ตรวจปัสสาวะทดสอบการตั้งครรภ์ซ้ำหลังใช้ยา 7 วัน และ 14 วัน</strong></li>
+              <li>ร่างกายสามารถกลับมาตกไข่และตั้งครรภ์ได้เร็วภายใน <strong>11–14 วัน</strong> หลังยุติการตั้งครรภ์ จึงควรวางแผนคุมกำเนิดทันทีตามความสมัครใจ</li>
+            </ul>
+          </div>
+
+          <div class="consent-statement">
+            <div>
+              <strong>ใบยินยอมรับการยุติการตั้งครรภ์:</strong><br />
+              ข้าพเจ้า <strong id="consent-name-preview">[ ชื่อ–นามสกุลผู้รับบริการ ]</strong> โทร. <strong id="consent-phone-preview">[ เบอร์โทร ]</strong>
+              ขอรับรองว่าข้าพเจ้าตัดสินใจรับบริการยุติการตั้งครรภ์ด้วย<strong>ความสมัครใจ ปราศจากการบังคับข่มขู่</strong> ได้อ่านและทำความเข้าใจข้อมูลกระบวนการ วิธีใช้ยา ประสิทธิภาพ อาการข้างเคียง ความเสี่ยง สัญญาณอันตราย การตรวจติดตามผล และการคุมกำเนิดครบถ้วนแล้ว
+            </div>
+
+            <div style="margin-top:0.75rem;">
+              <label class="field-label" style="margin-bottom:0.35rem;">ยินยอมยุติการตั้งครรภ์โดยวิธี <span class="req">*</span></label>
+              <label class="choice-chip">
+                <input type="checkbox" id="consent_method_med" name="consent_method" value="การใช้ยา Mifepristone + Misoprostol" required />
+                การใช้ยา Mifepristone + Misoprostol
+              </label>
+            </div>
+
+            <label class="consent-agree-check">
+              <input type="checkbox" id="consent_agreed" name="consent_agreed" value="ยินยอม" required />
+              <span>ข้าพเจ้ายืนยันว่าข้อมูลที่กรอกทั้งหมดเป็นความจริง ได้รับทราบข้อมูลก่อนยินยอมครบถ้วน และสมัครใจลงนามยินยอมรับบริการ</span>
+            </label>
+            <span class="field-error" id="err-consent">กรุณาติ๊กเลือกวิธียุติการตั้งครรภ์และยืนยันความยินยอมก่อนส่งแบบฟอร์ม</span>
+          </div>
+
+          <!-- Patient Signature Pad -->
+          <div class="field">
+            <label class="field-label">ลงลายมือชื่อผู้รับบริการ (ใช้นิ้วหรือเมาส์เซ็นในกรอบด้านล่าง) <span class="req">*</span></label>
+            <img class="saved-sig" id="saved-sig-5" alt="ลายเซ็นที่บันทึกไว้" hidden />
+            <div class="sig-wrap" id="patient-sig-wrap">
+              <div class="sig-toolbar">
+                <span>เซ็นชื่อผู้รับบริการ</span>
+                <button type="button" class="btn-sig-clear" id="clear-patient-sig">ล้างลายเซ็น</button>
+              </div>
+              <canvas class="sig-canvas" id="patient-sig-canvas"></canvas>
+            </div>
+            <span class="field-error" id="err-patient-sig">กรุณาลงลายมือชื่อผู้รับบริการ</span>
+          </div>
+
+          <!-- Guardian Signature Pad (Shown if age < 15) -->
+          <div class="field field-group-sep" id="guardian-sig-section" hidden>
+            <label class="field-label">ลงลายมือชื่อผู้ปกครอง (จำเป็นกรณีผู้รับบริการอายุต่ำกว่า 15 ปี) <span class="req">*</span></label>
+            <img class="saved-sig" id="saved-sig-6" alt="ลายเซ็นที่บันทึกไว้" hidden />
+            <div class="sig-wrap" id="guardian-sig-wrap">
+              <div class="sig-toolbar">
+                <span>เซ็นชื่อผู้ปกครอง</span>
+                <button type="button" class="btn-sig-clear" id="clear-guardian-sig">ล้างลายเซ็น</button>
+              </div>
+              <canvas class="sig-canvas" id="guardian-sig-canvas"></canvas>
+            </div>
+            <span class="field-error" id="err-guardian-sig">กรุณาให้ผู้ปกครองลงลายมือชื่อ</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Submit Card -->
+      <section class="submit-card">
+        <div style="font-size:0.86rem; color:var(--text-muted);">
+          <span class="patient-only">ตรวจสอบข้อมูล รูปหลักฐาน และลายเซ็นก่อนกดส่ง ถ้ายังกรอกไม่ครบ กด "บันทึกไว้กรอกต่อ" ได้ (ลายเซ็นให้เซ็นตอนส่ง)</span><span class="staff-only">การแก้ไขจะบันทึกชื่อผู้ใช้และเวลา ลายเซ็นเดิมของคนไข้ยังคงอยู่</span>
+        </div>
+        <div class="submit-actions">
+          <button type="submit" id="btn-submit" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 2L11 13"/>
+              <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+            <span id="submit-label">ส่งข้อมูลลงทะเบียนออนไลน์</span>
+          </button>
+          <button type="button" id="btn-save-draft-2" class="btn btn-secondary patient-only">บันทึกไว้กรอกต่อ</button>
+          <button type="button" id="btn-preview-print" class="btn btn-secondary">
+            ดูตัวอย่างเอกสาร OPD / พิมพ์ A4
+          </button>
+        </div>
+      </section>
+
+    </form>
+  </main>
+
+  <!-- Printable A4 OPD Summary Container (Populated dynamically by app.js) -->
+  <article class="print-opd-sheet" id="print-opd-sheet" aria-label="สรุปเวชระเบียนผู้ป่วยนอก A4"></article>
+
+  <!-- Example Photo Lightbox Modal -->
+  <div class="example-modal no-print" id="example-modal" hidden role="dialog" aria-modal="true" aria-labelledby="example-modal-title">
+    <div class="example-modal-card">
+      <div class="example-modal-head">
+        <strong id="example-modal-title">ตัวอย่างภาพที่ถูกต้อง</strong>
+        <button type="button" class="example-modal-close" id="example-modal-close">ปิด</button>
+      </div>
+      <div class="example-modal-body">
+        <img id="example-modal-img" alt="ตัวอย่างภาพที่ถูกต้อง" />
+        <p class="example-modal-tip" id="example-modal-tip"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Shown after "save and continue later" -->
+  <div class="example-modal no-print" id="link-modal" hidden role="dialog" aria-modal="true" aria-labelledby="link-modal-title">
+    <div class="example-modal-card">
+      <div class="example-modal-head"><strong id="link-modal-title">บันทึกแล้ว ยังไม่ได้ส่งให้คลินิก</strong>
+        <button type="button" class="example-modal-close" id="link-modal-close">กรอกต่อ</button></div>
+      <div class="example-modal-body"><div class="link-box">
+        <label class="field-label" for="draft-link">ลิงก์สำหรับกลับมาแก้ไข</label>
+        <textarea class="input" id="draft-link" data-edit-link rows="3" readonly></textarea>
+        <button type="button" class="btn btn-primary" data-copy-link>คัดลอกลิงก์</button>
+        <p class="hint">เก็บลิงก์นี้ไว้ในแชทไลน์ส่วนตัวของท่าน เปิดลิงก์แล้วใส่เลขบัตรประชาชนเพื่อแก้ไข อย่าส่งให้ผู้อื่น</p>
+      </div></div>
+    </div>
+  </div>
+
+  <script src="config.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>

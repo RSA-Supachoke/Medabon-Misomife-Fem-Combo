@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/inc/lib.php';
+require __DIR__ . '/inc/intake.php';
 $me = require_login();
 $id = (int)($_GET['id'] ?? 0);
 $r = load_record($id);
@@ -24,6 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     fail(400, 'คำสั่งไม่ถูกต้อง');
 }
 audit('view', $id);
+intake_tables();
+$form = intake_for_record($id);
 page_top($d['n']); ?>
 <?php if (isset($_GET['saved'])): ?><p class="ok">บันทึกแล้ว</p><?php endif ?>
 <div class="card" id="record" data-csrf="<?= csrf() ?>"><dl>
@@ -36,7 +39,7 @@ page_top($d['n']); ?>
 <dt>นัดติดตาม</dt><dd><?= h(thai_date($d['f7'])) ?> และ <?= h(thai_date($d['f14'])) ?></dd>
 <dt>LINE คลินิก</dt><dd><?= h($d['ln']) ?></dd>
 <dt>หมายเหตุ</dt><dd class="pre"><?= h($d['note'] ?: '-') ?></dd></dl>
-<div class="row"><button id="btn-link">สร้างลิงก์คนไข้</button><button id="btn-reveal" class="ghost">แสดงเลขเต็ม</button><a class="btn ghost" href="edit.php?id=<?= $id ?>">แก้ไข</a></div>
+<div class="row"><button id="btn-link">สร้างลิงก์คนไข้</button><button id="btn-reveal" class="ghost">แสดงเลขเต็ม</button><a class="btn ghost" href="edit.php?id=<?= $id ?>">แก้ไข</a><?php if ($form): ?><a class="btn ghost" href="intake.php?id=<?= $form['id'] ?>">แบบฟอร์มที่คนไข้กรอก</a><?php endif ?></div>
 <p id="msg" role="status"></p>
 <div id="link-box" hidden><label>ลิงก์สำหรับคนไข้ <small>เปิดด้วยเลขบัตรและเบอร์โทรของคนไข้</small><textarea id="link-out" rows="4" readonly></textarea></label><button id="btn-copy">คัดลอกลิงก์</button></div></div>
 <?php if ($me['role'] === 'admin'): ?><form method="post" class="danger" data-confirm="ลบข้อมูลคนไข้รายนี้?"><?= csrf_field() ?><input type="hidden" name="do" value="delete"><button class="ghost">ลบข้อมูล</button></form><?php endif ?>

@@ -15,6 +15,8 @@ const ACTIONS = [
     'follow_done' => 'ติดตามเสร็จแล้ว', 'follow_next' => 'ไม่ตอบ เลื่อนส่งใหม่', 'follow_miss' => 'ติดต่อไม่ได้', 'follow_undo' => 'ยกเลิกผลติดตาม',
     'line_set' => 'ตั้งค่า LINE', 'line_test' => 'ทดสอบส่ง LINE', 'line_sent' => 'ส่งแจ้งเตือน LINE', 'line_fail' => 'ส่งแจ้งเตือน LINE ไม่สำเร็จ',
     'user_add' => 'เพิ่มผู้ใช้', 'user_toggle' => 'เปิด/ปิดผู้ใช้', 'password' => 'เปลี่ยนรหัสผ่าน',
+    'intake_view' => 'เปิดแบบฟอร์มคนไข้', 'intake_edit' => 'แก้ไขแบบฟอร์มคนไข้', 'intake_pick' => 'เลือกคนไข้จากแบบฟอร์ม',
+    'intake_link' => 'คัดลอกลิงก์แบบฟอร์ม', 'intake_delete' => 'ลบแบบฟอร์มคนไข้',
 ];
 
 date_default_timezone_set('Asia/Bangkok');
@@ -26,7 +28,8 @@ header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: same-origin');
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
-
+}
+if (PHP_SAPI !== 'cli' && !defined('NO_SESSION')) { // the patients' intake/api.php has no login
 session_name('mbstaff');
 session_set_cookie_params([
     'path' => '/staff/', 'httponly' => true, 'samesite' => 'Strict',
@@ -156,7 +159,7 @@ function page_top(string $title, bool $nav = true): void {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="staff.css?v=2"></head><body>
 <header><strong>ระบบข้อมูลคนไข้</strong><?php if ($nav && $me): ?>
-<nav><a href="index.php">รายชื่อ</a><a href="followup.php">ติดตาม</a><a href="edit.php">เพิ่มคนไข้</a><a href="sheet.php">เอกสารเปล่า</a><?php if ($me['role'] === 'admin'): ?><a href="log.php">บันทึกการเข้าดู</a><a href="line.php">แจ้งเตือน LINE</a><?php endif ?><a href="users.php">บัญชีผู้ใช้</a></nav>
+<nav><a href="index.php">รายชื่อ</a><a href="intakes.php">แบบฟอร์มคนไข้</a><a href="followup.php">ติดตาม</a><a href="edit.php">เพิ่มคนไข้</a><a href="sheet.php">เอกสารเปล่า</a><?php if ($me['role'] === 'admin'): ?><a href="log.php">บันทึกการเข้าดู</a><a href="line.php">แจ้งเตือน LINE</a><?php endif ?><a href="users.php">บัญชีผู้ใช้</a></nav>
 <form method="post" action="logout.php"><?= csrf_field() ?><span><?= h($me['username']) ?></span><button class="ghost">ออก</button></form><?php endif ?></header>
 <main><h1><?= h($title) ?></h1>
 <?php }

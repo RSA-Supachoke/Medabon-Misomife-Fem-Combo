@@ -5,4 +5,5 @@ $_SESSION['next'] = 'sheet.php'; // login.php comes back here
 require_login();
 unset($_SESSION['next']);
 sheet_headers();
-echo sheet_html();
+// Choosing a name here opens that patient's own sheet (edit.php).
+echo str_replace(['</head>', '</body>'], ['<link rel="stylesheet" href="sheet.css?v=2"></head>', '<script src="picker.js?v=1"></script></body>'], sheet_html());

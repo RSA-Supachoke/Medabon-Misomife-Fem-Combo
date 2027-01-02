@@ -56,7 +56,7 @@
 
   async function save() {
     const data = collect();
-    const r = await send('edit.php' + (panel.dataset.id ? '?id=' + panel.dataset.id : ''), data);
+    const r = await send('edit.php' + (panel.dataset.id ? '?id=' + panel.dataset.id : ''), { ...data, intake: panel.dataset.intake || '' });
     if (r.error) { say(r.error, true); return false; }
     saved = JSON.stringify(data);
     panel.dataset.id = r.id;
@@ -64,6 +64,45 @@
     $('staff-title').textContent = 'แก้ไขข้อมูลคนไข้';
     return true;
   }
+
+  // What the patient wrote in the intake form that matters before giving the medicine
+  function showInfo(r) {
+    const box = $('intake-info');
+    const head = document.createElement('p');
+    const link = document.createElement('a');
+    link.href = 'intake.php?id=' + r.id;
+    link.target = '_blank';
+    link.textContent = 'เปิดแบบฟอร์มของคนไข้';
+    head.append(link, r.ga ? ' · อายุครรภ์ ' + r.ga : '');
+    box.replaceChildren(head);
+    const lines = r.alerts.concat(r.missing.length ? ['แบบฟอร์มยังไม่ครบ ขาดส่วนที่ ' + r.missing.join(', ')] : []);
+    if (lines.length) {
+      const ul = document.createElement('ul');
+      ul.append(...lines.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+      box.append(ul);
+    }
+    box.hidden = false;
+  }
+  if (panel.dataset.info) showInfo(JSON.parse(panel.dataset.info));
+
+  // Called by picker.js, or on load from edit.php?intake=
+  window.staffPick = async (id) => {
+    try {
+      const r = await send('intake.php?id=' + id, { do: 'pick' });
+      if (r.error) throw new Error(r.error);
+      if (r.linked) { say('แบบฟอร์มนี้มีเอกสารแล้ว กรุณาเปิดจากหน้าแบบฟอร์มคนไข้', true); return; }
+      for (const [k, v] of Object.entries({ n: r.n, id: r.idn, ph: r.ph })) {
+        inputs[k].value = v;
+        inputs[k].dispatchEvent(new Event('input'));
+        inputs[k].dispatchEvent(new Event('change'));
+      }
+      panel.dataset.intake = r.id;
+      showInfo(r);
+    } catch (err) {
+      say(err.message === 'session' ? 'หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่' : err.message, true);
+    }
+  };
+  if (panel.dataset.pick) window.staffPick(panel.dataset.pick);
 
   async function busy(fn) {
     if (saveBtn.disabled) return;
